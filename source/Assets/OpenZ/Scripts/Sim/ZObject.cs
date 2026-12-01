@@ -246,11 +246,24 @@ namespace OpenZ.Sim
         {
             if (World.Pathing != null && World.Pathing.DeferPath(this)) return;                                 // DV44: minions follow their leader, requests budgeted per tick (ZCommit.cs)
             if (World.Pathing != null && !World.Pathing.PrepareStartPath(this)) return;                       // OpenZ pathing: unreachable goal -> nearest reachable
-            cur.pathFindingId = World.Path.FindPath(LocX + 8, LocY + 8, cur.x, cur.y, IsRobot, RockPath(), out var pts);   // DV103: round a rock when the way round is not much longer (ZPathing.RockRound.cs)
-            if (cur.pathFindingId != 0 && World.Pathing != null) pts = World.Pathing.CheckPath(this, pts);     // OpenZ pathing: no leg through a wall
+            bool throughRocks = RockPath();
+            List<(int x, int y)> pts;
+            if (World.Pathing != null && World.Pathing.TryTravelTimePath(this, throughRocks, out pts))
+            {
+                World.Path.ForceSearch = false;
+                cur.pathFindingId = pts == null ? 0 : World.Path.NextRequestId();
+            }
+            else
+            {
+                cur.pathFindingId = World.Path.FindPath(LocX + 8, LocY + 8, cur.x, cur.y, IsRobot, throughRocks, out pts);
+                if (cur.pathFindingId != 0 && World.Pathing != null) pts = World.Pathing.CheckPath(this, pts);
+            }
             if (cur.pathFindingId != 0) { StopMove(); World.QueuePathResult(this, cur.pathFindingId, pts); }
             else { cur.gotPfResponse = true; SetVelocity(); }
         }
+
+        internal bool HasActiveMoveRoute => cur.gotPfResponse && Waypoints.Count > 0 &&
+            Waypoints[0].mode == WpMode.Move && Waypoints[0].IsPlayerMoveOrder && Waypoints[0].Equals(lastWp);
 
         bool NextPathPoint()
         {

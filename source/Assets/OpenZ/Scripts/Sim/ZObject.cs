@@ -262,6 +262,9 @@ namespace OpenZ.Sim
             else { cur.gotPfResponse = true; SetVelocity(); }
         }
 
+        internal bool HasActiveMoveRoute => cur.gotPfResponse && Waypoints.Count > 0 &&
+            Waypoints[0].mode == WpMode.Move && Waypoints[0].IsPlayerMoveOrder && Waypoints[0].Equals(lastWp);
+
         bool NextPathPoint()
         {
             if (cur.pfPoints == null || cur.pfPoints.Count == 0) return false;

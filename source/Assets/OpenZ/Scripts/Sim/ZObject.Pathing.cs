@@ -27,6 +27,8 @@ namespace OpenZ.Sim
         internal bool recentered; internal int regroupLeaderX = int.MinValue, regroupLeaderY = int.MinValue; internal double regroupDist, regroupRetry = -1;
         internal double moveDoneAt = -1; internal bool moveDoneArrived;                // last MOVE of this unit ended (time, near its goal?)
         internal int groupX = int.MinValue, groupY, groupSlotX, groupSlotY;              // group order: clicked point and this unit's spot
+        internal ZPathing.GroupTravelRoute groupTravel;
+        internal ZWaypoint groupTravelOrder;
         internal double stillX = double.NaN, stillY, stillSince;                          // watchdog: where / since when the unit has not moved
         internal double trafficSince = -1, lastTraffic = -100, lastPushed = -100;   // waiting for other units (queue, lane, jostle)
         internal int sideSign = 1; internal double sideUntil = -1, sideSince = -1, noSideUntil = -1;

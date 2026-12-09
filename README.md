@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/playopenz/OpenZ/releases/latest"><img src="https://img.shields.io/github/v/release/playopenz/OpenZ?label=version&color=c8102e&style=for-the-badge&cacheSeconds=1800" alt="Latest version"></a>
+  <a href="https://github.com/playopenz/OpenZ/releases/latest"><img src="https://img.shields.io/github/v/release/playopenz/OpenZ?label=version&color=c8102e&style=for-the-badge&cacheSeconds=1799" alt="Latest version"></a>
   <a href="https://github.com/playopenz/OpenZ/releases"><img src="https://img.shields.io/github/downloads/playopenz/OpenZ/total?label=downloads&color=6b7a3a&style=for-the-badge&cacheSeconds=3600" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20%7C%20Mac%20%7C%20Linux%20(experimental)-2b5797?style=for-the-badge" alt="Windows 10 / 11, Mac and Linux experimental">
   <img src="https://img.shields.io/badge/price-free-d9a441?style=for-the-badge" alt="Free">
@@ -20,18 +20,19 @@
 </p>
 
 <h2 align="center">
-  <a href="https://github.com/playopenz/OpenZ/releases/latest">Download OpenZ 1.5 for Windows (free, with the new OpenZ Launcher)</a>
+  <a href="https://github.com/playopenz/OpenZ/releases/latest">Download OpenZ 1.6 for Windows (free, with the OpenZ Launcher)</a>
 </h2>
 
 <p align="center">
-  <a href="https://github.com/playopenz/OpenZ/releases/latest">Mac, Apple chip and Intel (experimental, 2 parts)</a> ·
+  <a href="https://github.com/playopenz/OpenZ/releases/latest">Mac, Apple chip and Intel (experimental, 3 parts)</a> ·
   <a href="https://github.com/playopenz/OpenZ/releases/latest">Linux / Steam Deck (experimental, 2 parts)</a> ·
-  <a href="docs/CHANGELOG.md"><b>What's new in 1.5</b></a>
+  <a href="docs/CHANGELOG.md"><b>What's new in 1.6</b></a>
 </p>
 
 <p align="center">
   <b>Start in 3 steps:</b> download the 2 Windows zip files, unzip them into one folder, double-click <code>OpenZ Launcher.exe</code> and press PLAY.<br>
   After that you never download by hand again: the launcher installs every new version with one click.<br>
+  Already have the OpenZ Launcher? Start it and press <b>UPDATE</b> to get 1.6.<br>
   No account, nothing to buy.<br>
   <a href="#how-to-install">How to install</a> ·
   <a href="docs/CONTROLS.md">Controls</a> ·
@@ -43,6 +44,28 @@
 </p>
 
 ---
+
+## New in 1.6
+
+- **THE WALL, a new winter level (level 10):** level 10 of Z in 3D, a frozen land cut by open water where only a few
+  ice fords lead across. Weight decides: a light tank gets over a ford twice, every other vehicle once, and the next
+  one breaks the ice and sinks; robots walk across and the jeep crosses freely. Break a ford on purpose with
+  explosives or Pyros. Snow storms, northern lights, penguins, a new briefing for each side, and three winter flybys
+  in the main menu.
+- **Hurry under fire:** Grunts, Lasers and Snipers put on a short burst of speed when they are hit while walking.
+- **GENERAL within reach:** the speed score gets a head start of one minute on MEDIUM, two on HARD and three on
+  MAYHEM, and the results you saved earlier are counted again, so old wins can move up a rank.
+- **TERRITORY BORDERS** (OPTIONS, NONE by default): the classic Z dotted lines along the territory borders, or a
+  soft band of colour along each frontier.
+- **GROUPED RANGE** (OPTIONS, ON by default): the range rings of a selected group join into one outline round all
+  its units instead of many overlapping circles; OFF draws the rings as before.
+- **A repair station for the big tanks:** the heavy tank fits inside, the MAMMOTH and the BIZON are repaired on the
+  apron, and orange repair light streams from the crane into the vehicle.
+- **Faster big battles** with nothing changed in how the game looks or plays, three new GRAPHICS rows (HEAT GUARD
+  30 FPS, ANTI-ALIASING, MIST DETAIL), an INTERFACE volume, a crane driver who can get out, and clicking a building
+  no longer drags your selected units along.
+
+Full list: [change log](docs/CHANGELOG.md).
 
 ## New in 1.5
 
@@ -184,9 +207,9 @@ And that's not all: several completely new ideas and brand-new content have been
 
 - **Pure Z gameplay.** Capture flags to take whole territories. More territory means faster factories. Storm the enemy
   fort, or blow it to pieces. No resources to mine, no base building: just war.
-- **Five classic levels, fully restored:** Level 2 (Desert), Level 7 (Volcano, new in 1.3), Level 16 (Jungle, new
-  in 1.1), Level 17 ("Car Park") and Level 18 ("Bridge Game", new in 1.5), polished to an extreme level of detail,
-  with day, night and weather.
+- **Six classic levels, fully restored:** Level 2 (Desert), Level 7 (Volcano, new in 1.3), Level 10 ("The Wall",
+  winter, new in 1.6), Level 16 (Jungle, new in 1.1), Level 17 ("Car Park") and Level 18 ("Bridge Game",
+  new in 1.5), polished to an extreme level of detail, with day, night and weather.
 - **The whole robot army:** Grunts, Psychos, Snipers, Toughs, Pyros and Lasers, plus the brand-new **Electrobot**.
 - **Vehicles and guns:** jeeps, light, medium and heavy tanks, APCs, missile launchers, cranes, gatlings, howitzers,
   missile cannons, the brand-new **Mech**, and from 1.5 two big tanks, the **MAMMOTH** and the **BIZON** (in the Unit
@@ -331,45 +354,47 @@ and sharing, keys and tips for balance testing.
 **Windows: download once, then the OpenZ Launcher keeps you up to date.** The first download comes as two zip files
 (GitHub allows at most 2 GB per file); after that, every update is one click on **UPDATE** in the launcher.
 
-1. **Download the 2 Windows zip files** from the [release page](https://github.com/playopenz/OpenZ/releases/latest): `OpenZ_1.5_win64_part1_of_2.zip`
-   and `OpenZ_1.5_win64_part2_of_2.zip` (2.8 GB together).
+1. **Download the 2 Windows zip files** from the [release page](https://github.com/playopenz/OpenZ/releases/latest): `OpenZ_1.6_win64_part1_of_2.zip`
+   and `OpenZ_1.6_win64_part2_of_2.zip` (3.6 GB together).
 2. **Unzip both into the same folder** (right click, *Extract All*, and pick the same folder each time: Windows
    suggests a new folder for each part, so change it). `READ_ME_FIRST_ALL_PARTS.txt` in part 1 says the same.
-3. **Double-click `OpenZ Launcher.exe`** in the folder `OpenZ_1.5` and click **PLAY**. That's it. Always start the game
+3. **Double-click `OpenZ Launcher.exe`** in the folder `OpenZ_1.6` and click **PLAY**. That's it. Always start the game
    with the launcher: when a new version is out it shows **UPDATE**, and one click installs it.
 
-**The OpenZ Launcher (new in 1.5)** sits next to `OpenZ.exe` and keeps the game up to date. It asks the release page
-once whether a newer OpenZ is out. From the next version on, one click on **UPDATE** downloads the same parts you would
-download by hand, checks every byte and the OpenZ signature, and swaps the new game in, while your settings, high
+**The OpenZ Launcher** sits next to `OpenZ.exe` and keeps the game up to date. It asks the release page once
+whether a newer OpenZ is out. **Have 1.5 with the launcher? Start it and press UPDATE to get 1.6:** one click downloads
+the same parts you would download by hand, checks every byte and the OpenZ signature, and swaps the new game in, while your settings, high
 scores and Unit editor saves stay as they are. It updates an OpenZ folder that is already there; it does not install
 the game into an empty folder, so new players unzip both parts once, as above. If anything goes wrong on the way (no
-internet, a damaged download, a full disk), the game you have stays playable.
+internet, a damaged download, a full disk), the game you have stays playable. After an update your game folder keeps
+its old name; the game inside is the new one.
 
 > **Windows says "Windows protected your PC"?** Click **More info**, then **Run anyway** (for `OpenZ Launcher.exe` too).
 > It only appears because the game is not signed by a company. The game itself sends nothing anywhere (the launcher
 > only talks to the release page, to look for and fetch new versions), and the full source code is right here.
 
-**You need:** Windows 10 or 11 (64-bit), a DirectX 12 graphics card, about 5 GB of disk space.
+**You need:** Windows 10 or 11 (64-bit), a DirectX 12 graphics card, about 7 GB of disk space.
 
-**On a Mac (experimental):** download both parts, `OpenZ_1.5_mac_EXPERIMENTAL_part1_of_2.tar.xz` and
-`OpenZ_1.5_mac_EXPERIMENTAL_part2_of_2.tar.xz`, from the [release page](https://github.com/playopenz/OpenZ/releases/latest),
-and unpack them into the same folder with Terminal (double-clicking them in Finder would give two folders):
+**On a Mac (experimental):** download all three parts, `OpenZ_1.6_mac_EXPERIMENTAL_part1_of_3.tar.xz`,
+`OpenZ_1.6_mac_EXPERIMENTAL_part2_of_3.tar.xz` and `OpenZ_1.6_mac_EXPERIMENTAL_part3_of_3.tar.xz`, from the
+[release page](https://github.com/playopenz/OpenZ/releases/latest), and unpack them into the same folder with Terminal (double-clicking them in Finder
+would give several folders):
 
 ```
 cd ~/Downloads
-tar -xf OpenZ_1.5_mac_EXPERIMENTAL_part1_of_2.tar.xz && tar -xf OpenZ_1.5_mac_EXPERIMENTAL_part2_of_2.tar.xz
+tar -xf OpenZ_1.6_mac_EXPERIMENTAL_part1_of_3.tar.xz && tar -xf OpenZ_1.6_mac_EXPERIMENTAL_part2_of_3.tar.xz && tar -xf OpenZ_1.6_mac_EXPERIMENTAL_part3_of_3.tar.xz
 ```
 
 Then right-click the game and choose **Open** on the first start, because it is not signed with an Apple certificate
 (on macOS 15 and newer: System Settings, Privacy & Security, Open Anyway). It runs natively on Macs with an Apple chip
 and on Intel Macs. See `HOW_TO_START_ON_A_MAC.txt` inside.
 
-**On Linux or a Steam Deck (experimental):** download both parts, `OpenZ_1.5_linux_EXPERIMENTAL_part1_of_2.tar.xz` and
-`OpenZ_1.5_linux_EXPERIMENTAL_part2_of_2.tar.xz`, and unpack them into the same folder (or *Extract Here* on both, in
+**On Linux or a Steam Deck (experimental):** download both parts, `OpenZ_1.6_linux_EXPERIMENTAL_part1_of_2.tar.xz` and
+`OpenZ_1.6_linux_EXPERIMENTAL_part2_of_2.tar.xz`, and unpack them into the same folder (or *Extract Here* on both, in
 the same folder):
 
 ```
-tar -xf OpenZ_1.5_linux_EXPERIMENTAL_part1_of_2.tar.xz && tar -xf OpenZ_1.5_linux_EXPERIMENTAL_part2_of_2.tar.xz
+tar -xf OpenZ_1.6_linux_EXPERIMENTAL_part1_of_2.tar.xz && tar -xf OpenZ_1.6_linux_EXPERIMENTAL_part2_of_2.tar.xz
 ```
 
 Then start `OpenZ.x86_64` (run `chmod +x OpenZ.x86_64` once if needed). On the Steam Deck use Desktop Mode, no Proton
@@ -382,7 +407,7 @@ For 1.1 there are also [community builds by fenio](https://github.com/fenio/Open
 **Want to be sure your download is the original?** The checksums are in
 [RELEASE_SHA256.txt](https://github.com/playopenz/OpenZ/releases/latest/download/RELEASE_SHA256.txt), and
 `RELEASE_SHA256.txt.sig` beside it is the OpenZ signature of that list (the OpenZ Launcher checks it). Check yours in
-PowerShell: `Get-FileHash OpenZ_1.5_win64_part1_of_2.zip -Algorithm SHA256`
+PowerShell: `Get-FileHash OpenZ_1.6_win64_part1_of_2.zip -Algorithm SHA256`
 
 **New to Z?** Read [how to play and all the controls](docs/CONTROLS.md), or open CONTROLS in the game's main menu.
 
@@ -420,8 +445,9 @@ what we need most is players and their feedback.
 
 **For developers only, not the game:** players download the `win64` zips (see [How to install](#how-to-install)). OpenZ is open source. The [`source`](source) folder holds the game code (C# and shaders) for reading. The **complete Unity project**
 with every model, texture, sound and scene is attached to each
-[release](https://github.com/playopenz/OpenZ/releases/latest) as `OpenZ_1.5_source_part1.zip`,
-`OpenZ_1.5_source_part2.zip` and `OpenZ_1.5_source_part3.zip` (unzip all three into the same folder). See
+[release](https://github.com/playopenz/OpenZ/releases/latest) as `OpenZ_1.6_source_part1.zip`,
+`OpenZ_1.6_source_part2.zip`, `OpenZ_1.6_source_part3.zip` and `OpenZ_1.6_source_part4.zip` (unzip all four into the
+same folder). See
 [Building OpenZ from source](docs/BUILDING.md) (Unity 6.3 LTS).
 
 ## License
@@ -440,7 +466,15 @@ Full credits: [CREDITS.md](docs/CREDITS.md).
 
 ## FAQ
 
-**What is new in the 1.5 update?**
+**What is new in the 1.6 update?**
+Wrap up warm, soldiers, winter has come to Z! 1.6 brings **THE WALL** (level 10), a frozen land cut by open water
+where only a few ice fords lead across: a light tank gets over a ford twice, every other vehicle once, and the next
+one breaks the ice and sinks, while the jeep and robots on foot cross freely. Snow storms sweep in, penguins waddle
+along the shores, and both sides get a new briefing. The **GENERAL** rank can finally be reached, and your saved wins
+are counted again. On top of that: a repair station that fits the big tanks, **TERRITORY BORDERS** and **GROUPED
+RANGE** in OPTIONS, faster big battles and many fixes. Everything is in the [change log](docs/CHANGELOG.md).
+
+**What was new in the 1.5 update?**
 Mind the gap, soldiers, the bridges are down! 1.5 brings **BRIDGE GAME** (level 18), a ruined harbour city on a wide
 river whose three long bridges lie blown up from the start: robots wade across while vehicles take the long way round.
 Two big tanks join the Unit editor and wait, empty, on level 18: the **MAMMOTH**, which rams enemy vehicles onto their
@@ -486,17 +520,18 @@ strike groups, new options and a huge pile of polish and fixes on every level. E
 [change log](docs/CHANGELOG.md).
 
 **Do you have a Mac version?**
-Yes, an **experimental** one in two parts: `OpenZ_1.5_mac_EXPERIMENTAL_part1_of_2.tar.xz` and
-`OpenZ_1.5_mac_EXPERIMENTAL_part2_of_2.tar.xz` on the [release page](https://github.com/playopenz/OpenZ/releases/latest).
+Yes, an **experimental** one in three parts: `OpenZ_1.6_mac_EXPERIMENTAL_part1_of_3.tar.xz`,
+`OpenZ_1.6_mac_EXPERIMENTAL_part2_of_3.tar.xz` and `OpenZ_1.6_mac_EXPERIMENTAL_part3_of_3.tar.xz` on the
+[release page](https://github.com/playopenz/OpenZ/releases/latest).
 From 1.3 it runs natively on Macs with an Apple chip and on Intel Macs, and 1.5 makes it lighter on big screens and
-older Macs (Macs with Intel or AMD graphics start on LOW). Unpack both parts into the same folder with
+older Macs (Macs with Intel or AMD graphics start on LOW). Unpack all three parts into the same folder with
 Terminal (see [How to install](#how-to-install)). It is not signed, so on the first start right-click the game and
 choose **Open** (see `HOW_TO_START_ON_A_MAC.txt` inside). We have not tried it on a real Mac ourselves, so please tell
 us how it runs for you.
 
 **Is there a Linux version?**
-Yes, from 1.2 an **experimental** one, from 1.3 in two parts: `OpenZ_1.5_linux_EXPERIMENTAL_part1_of_2.tar.xz` and
-`OpenZ_1.5_linux_EXPERIMENTAL_part2_of_2.tar.xz` on the [release page](https://github.com/playopenz/OpenZ/releases/latest)
+Yes, from 1.2 an **experimental** one, from 1.3 in two parts: `OpenZ_1.6_linux_EXPERIMENTAL_part1_of_2.tar.xz` and
+`OpenZ_1.6_linux_EXPERIMENTAL_part2_of_2.tar.xz` on the [release page](https://github.com/playopenz/OpenZ/releases/latest)
 (unpack both into the same folder), also for the Steam Deck (Desktop Mode, no Proton needed). See
 `HOW_TO_START_ON_LINUX.txt` inside. Our fan **fenio** also made unofficial **OpenZ 1.1** builds for Linux and for Mac
 (native Apple Silicon and Intel): [fenio's 1.1 builds](https://github.com/fenio/OpenZ/releases/tag/v1.1-unofficial.1).

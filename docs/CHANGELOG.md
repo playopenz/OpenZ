@@ -1,5 +1,55 @@
 # OpenZ change log
 
+## OpenZ 1.6 (8 Dec 2026)
+
+OpenZ is a free remake of the original Z (The Bitmap Brothers, 1996), the real-time strategy game where flags and territory decide the battle and time is the only resource. Version 1.6 brings THE WALL, level 10 of Z rebuilt in 3D: a frozen land cut by open water, where only a few ice fords lead across and every crossing is a gamble. Add snow storms, penguins, two new briefings, the GENERAL rank within reach at last, a repair station that fits the big tanks, a new TERRITORY BORDERS option, faster big battles and many fixes.
+
+**Downloads:** `OpenZ_1.6_win64_part1_of_2.zip` and `part2_of_2` (Windows 10 / 11, 64-bit: unzip both into the same folder; the OpenZ Launcher is in the game folder, and a 1.5 game started with its launcher updates to 1.6 with one click on UPDATE), `OpenZ_1.6_mac_EXPERIMENTAL_part1_of_3.tar.xz`, `part2_of_3` and `part3_of_3` (Apple chip and Intel; unpack all three into the same folder), `OpenZ_1.6_linux_EXPERIMENTAL_part1_of_2.tar.xz` and `part2_of_2` (also for the Steam Deck; unpack both parts into the same folder), the source code in four parts, and `RELEASE_SHA256.txt` with its signature `RELEASE_SHA256.txt.sig` (the OpenZ Launcher checks it).
+
+### New
+
+- A new winter level, THE WALL (level 10): a frozen land cut by open water, where only a few ice fords lead across. Robots walk over the ice and the jeep crosses freely; a light tank gets over a ford twice and sinks the third time, every other vehicle gets over once and sinks the second time, until the ice has healed after some minutes; and any vehicle heavier than a light tank that stops on the ice breaks it. Cracks and the lamps beside the fords (green, amber, blinking red) show what the ice can still carry.
+- Your own order takes a vehicle over a cracked ford, at its own risk; a ford with a fresh hole in it is closed to vehicles until it has frozen over. Hold Ctrl and right-click a ford to break its ice: units with explosives shell it, Pyros burn it through, and grenades and rockets that burst on it wear it too.
+- A vehicle that breaks through goes down in a burst of water, ice and snow dust, its driver has a last word, and the ship's computer reports the loss. Robots swimming in the icy water freeze after about 14 seconds; a blue thermometer over each one shows how cold it is.
+- Snow weather on THE WALL: snowfall that can grow into a storm, drifting snow and the northern lights at night; on the blue side the battle opens at midnight. Penguins, white hares and terns live along its shores.
+- On snowy ground, vehicles that stand still slowly gather snow on their roofs and decks; shots, hits and a wreck knock it off.
+- Two new briefings for THE WALL, one for each side, a Christmas line for the blue general's win, new lines of both generals on its level card, a short flyby on the card and its own loading picture. With the SHUTTLE option on (EASY, MEDIUM) it starts with your shuttle near your fort.
+- Three winter flybys of THE WALL in the main menu; from 1 December to 31 January the menu opens on one of them.
+- On 24, 25 and 31 December and on 1 January the pines of the snow levels carry Christmas ornaments and warm lights.
+- Grunts, Lasers and Snipers hurry for a moment when they are hit while walking: about a quarter faster for 2 seconds at most, then a rest of about 9 seconds.
+- New voice lines in the style of Z: more robots answer with the classic reporting line when selected, and squads in trouble have new calls for help.
+- The crane's driver can now get out, like a tank's: select the crane and press EXIT; the empty crane can be taken by any robot. (Not while it is repairing.)
+- OPTIONS > MAIN has a new INTERFACE volume for button clicks, menu and message sounds; 0 turns them off. It starts at 100 %, as loud as before.
+- OPTIONS > GAME: a new row TERRITORY BORDERS. NONE (the default) shows nothing, as before; DOTTED LINES draws rows of dots along the territory borders in the owner's colour, grey for ground nobody holds; STROKE lays a soft band of the owner's colour along each frontier.
+- OPTIONS > GAME: a new row GROUPED RANGE. ON (the default) joins the range rings of a selected group into one outline round all its units instead of many overlapping circles; OFF draws the rings as before. Guns keep their own rings.
+- OPTIONS > GRAPHICS: three new rows, each starting on the look and behaviour you know. HEAT GUARD 30 FPS: the game has always held 30 frames a second while the graphics card is over 90 C; now it says so at the top of the screen, and you can turn the guard off. ANTI-ALIASING (FULL, SMAA ONLY, MSAA ONLY): on a very sharp screen one of the two edge smoothers is often enough. MIST DETAIL (FULL, LIGHT): LIGHT draws the mist with less work.
+- The repair station sends the orange light of the bridge repair from its crane into the vehicle it repairs.
+- UNIT EDITOR: a new background, Arctic, the deep snow of THE WALL with tracks, footprints and snow on parked vehicles, and its own SNOW COVER, SNOW ON VEHICLES and SNOWFALL settings.
+
+### Changed
+
+- The GENERAL rank can now be reached: the speed score gets a head start of one minute on MEDIUM, two on HARD and three on MAYHEM (EASY counts as before), and results you saved earlier are counted again by the same rule.
+- The repair station fits the big tanks: the heavy tank stands inside, and the MAMMOTH and the BIZON are repaired on the apron in front of it.
+- Big battles run faster: destroyed units are cleared away sooner (wrecks, craters and scorch marks stay), units far from your view cost less, and the pointer, the water mirror and big armies need less work; nothing looks or plays differently.
+- Every driver who stands up in a hatch holds a gun, the MAMMOTH and BIZON drivers and an Electrobot at the wheel included; veteran drivers come up four times less often, then fire and can be sniped like any driver.
+- Finer stun arcs on the hull of a stunned vehicle, a smoother Pyro flame, a red thermometer over robots in lava, and a destroyed gatling's head lands in about a second instead of spinning in the air.
+- The head thrown off a destroyed gun is now a solid piece of wreckage; in open water it splashes and sinks.
+- The shuttle's two engine mouths are rebuilt: clean nozzles with glowing rings.
+
+### Fixed
+
+- Clicking one of your buildings while units are selected now drops those units, so setting the building's rally point no longer sends them off.
+- Vehicles stay steady at a very low frame rate: their springs no longer run wild when the game runs slowly.
+- An APC carrying Pyros can now burn enemy buildings and bridges: hold Ctrl and right-click the building.
+- A vehicle at exactly 40 % health is now slowed down like any badly damaged vehicle.
+- Shots at a fort's building no longer hurt its tower guns: to destroy a tower gun, aim at the gun itself.
+- After RESTART LEVEL the game no longer runs slightly slow when ESC was pressed just as the tactical pause began: the new start always runs at normal speed.
+
+### Experimental
+
+- Touch screen and gamepad input (the TOUCH and GAMEPAD row on the ADVANCED tab of OPTIONS).
+- Mac and Linux versions, as separate downloads.
+
 ## OpenZ 1.5 (17 Nov 2026)
 
 OpenZ is a free remake of the original Z (The Bitmap Brothers, 1996), the real-time strategy game where flags and territory decide the battle and time is the only resource. Version 1.5 brings BRIDGE GAME, a new city level whose long bridges lie blown up from the start; two big tanks, the MAMMOTH and the BIZON (the only vehicle that can cross water); forts that crumble stage by stage; soft cloud shadows; TACTICAL PAUSE; the OpenZ Launcher, which keeps the Windows game up to date from the next version on; and many changes and fixes.

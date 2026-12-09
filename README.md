@@ -65,6 +65,13 @@
   30 FPS, ANTI-ALIASING, MIST DETAIL), an INTERFACE volume, a crane driver who can get out, and clicking a building
   no longer drags your selected units along.
 
+<table>
+  <tr>
+    <td width="50%"><a href="media/screenshots/full/openz_screenshot_83.jpg"><img src="media/screenshots/web/openz_screenshot_83.jpg" alt="OpenZ 1.6: THE WALL at night, laser fire across the frozen water"></a></td>
+    <td width="50%"><a href="media/screenshots/full/openz_screenshot_84.jpg"><img src="media/screenshots/web/openz_screenshot_84.jpg" alt="OpenZ 1.6: northern lights over a battle on an ice ford"></a></td>
+  </tr>
+</table>
+
 Full list: [change log](docs/CHANGELOG.md).
 
 ## New in 1.5
@@ -325,7 +332,7 @@ and enjoy the battlefield in full 3D from any angle, right in the game.
   </tr>
 </table>
 
-<p align="center"><b><a href="docs/SCREENSHOTS.md">More screenshots (all 82)</a></b></p>
+<p align="center"><b><a href="docs/SCREENSHOTS.md">More screenshots (all 89)</a></b></p>
 
 ## Unit editor (version 1.2 and later)
 

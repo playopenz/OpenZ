@@ -43,6 +43,10 @@
   <a href="https://docs.google.com/forms/d/e/1FAIpQLSfMuZs9-p1pCsRm59CQy4PBuZwE8VbOAJj_2TeER6gD3sf9ag/viewform?usp=sharing">Report a bug / send an idea</a>
 </p>
 
+## OpenZ 1.6 — The Wall (Level 10)
+
+https://github.com/user-attachments/assets/e92f277e-df65-47e1-a9ec-963d8090c527
+
 ---
 
 ## New in 1.6
@@ -127,6 +131,10 @@ Full list: [change log](docs/CHANGELOG.md).
 - **Faster and simpler:** big battles run about 10 to 20 % lighter, and there is one Windows download for everyone.
 
 Full list: [change log](docs/CHANGELOG.md).
+
+## OpenZ — 30 Years Later
+
+https://github.com/user-attachments/assets/8f9198de-36c2-428d-9ee4-7eb6243b84b0
 
 ## New in 1.3
 

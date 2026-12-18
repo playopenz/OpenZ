@@ -39,6 +39,7 @@ namespace OpenZ
             });
             AddToggle(p, j + 1, OzSettings.FullLabel, () => OzSettings.Fullscreen, v => OzSettings.Fullscreen = v);
             if (OpenZ.Intro.OzIntro.Offered) AddToggle(p, j + 2, "PLAY INTRO · ON GAME START", () => OpenZ.Intro.OzIntro.Enabled, v => OpenZ.Intro.OzIntro.Enabled = v);
+            AddToggle(p, toggles.Count, "ADAPTIVE MUSIC", () => AudioDirector.AdaptiveMusicEnabled, v => AudioDirector.AdaptiveMusicEnabled = v);
             exeMusicRow = toggles[j].row.Rt; exeFullRow = toggles[j + 1].row.Rt;
             AddCycle(p, toggles.Count, OzSettings.ResLabel, () => OzSettings.ResolutionName, OzSettings.StepResolution);   // RESOLUTION, under FULLSCREEN (OzSettingTips.TabRows): NATIVE (default) and the lower steps of this display (oz_res_h), saved and applied at once
             toggles[toggles.Count - 1].value.At(OptW - 2 * OzLayout.OptX - 16, OzLayout.OptToggleH * 0.5f, OzH.R, true, OzSettings.ResValueW);   // its longest value is wider than the 170 u of a cycle row

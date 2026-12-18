@@ -404,6 +404,7 @@ namespace OpenZ
 
         void OnDestroy()
         {
+            StopAdaptiveMusic();
             if (I == this) I = null;
             Unhook();
             if (AudioListener.pause) AudioListener.pause = false;
@@ -962,6 +963,7 @@ namespace OpenZ
             if (ambience) UpdateAmbience(dt);
             StepMusicVoices(dt);
             MusicPlaylistTick();                                                   // music_v2: next track at the tail
+            AdaptiveMusicTick(dt);
             MusicV3Tick(dt);                                                       // music_v3: MusicCore (fort-attack drama, resume, end music, Zod duck)
             BoomTick();
             UpdateChannels();
@@ -2856,7 +2858,7 @@ namespace OpenZ
         void SwitchMusic()
         {
             if (!MusicOn || game == null) return;
-            if (MusicV3Owns) return;   /* music_v3: MusicCore owns the in-game music */ string lv = City ? "l17" : "l02";
+            if (MusicV3Owns || AdaptiveMusicOwns) return;   /* music_v3: MusicCore owns the in-game music */ string lv = City ? "l17" : "l02";
             SoundEventDef d; int idx = -1;   /* music_v2: the playlist picks */
             if (danger == Danger.Fort || (finalPush && danger != Danger.Calm)) { d = Def("mus_fort_danger"); if (!MusicPlaylistOn(d)) idx = City ? 1 : 0;   /* music_v2 */ }
             else d = Def(danger == Danger.Attacking ? "mus_" + lv + "_attacking" : "mus_" + lv + "_calm");

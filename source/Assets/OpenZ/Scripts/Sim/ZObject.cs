@@ -639,7 +639,7 @@ namespace OpenZ.Sim
         public void Engage(ZObject t)
         {
             if (t == null) { Disengage(); return; }
-            if (AttackObject != t) { AttackObject = t; if (t.CanSnipe) SignalLidShouldOpen(); }
+            if (AttackObject != t) { World?.AdaptiveMusic?.Acquire(this, t); AttackObject = t; if (t.CanSnipe) SignalLidShouldOpen(); }
         }
 
         public bool Disengage()
@@ -851,6 +851,7 @@ namespace OpenZ.Sim
         public int DamageHealth(int amount)
         {
             if (Health <= 0) return Health;
+            if (amount > 0) World?.AdaptiveMusic?.Damage(this);
             SetHealth(Health - amount);
             if (Kind == ZKind.Building) RecalcBuildTime();                                                 // every hit (:361-381)
             return Health;
@@ -858,6 +859,7 @@ namespace OpenZ.Sim
         public int DamageDriverHealth(int amount)
         {
             if (Drivers.Count == 0 || Drivers[0] <= 0) return 0;
+            if (amount > 0) World?.AdaptiveMusic?.Damage(this);
             Drivers[0] -= amount;
             if (Drivers[0] <= 0) { SnipedFrom = Owner; Drivers.Clear(); ResetDamageInfo(); Owner = Team.Neutral; UnmannedStop(false, true); }   // DV79 unmanned stop: it stops in this very step; its target stays for this tick's server pass, which books what it hit itself and then drops it (ZObject.Unmanned.cs; Zod: at the server level, zobject.cpp:354-355)
             return 1;

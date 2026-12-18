@@ -13,6 +13,7 @@ namespace OpenZ.Sim
     public sealed partial class ZWorld
     {
         public ZSettings S;
+        internal AdaptiveMusicSimulation AdaptiveMusic;
         public ZMapData Map;
         public readonly ZPathFinder Path = new ZPathFinder();
         public ZRng Rng;
@@ -347,6 +348,7 @@ namespace OpenZ.Sim
         {
             ZRuleProf.TickBegin(); TickIndex++;                                                            // electrobot_v1 DV45: the stun / tesla clock (ZObject.Electro.cs)
             Time += dt;
+            AdaptiveMusic?.BeginTick(Time);
             L17CrewsTick();
             ScuffleUnits();
             for (int i = 0; i < Objects.Count;)                                     // delete objects marked kill-me
@@ -390,6 +392,7 @@ namespace OpenZ.Sim
                 foreach (var bot in Bots) bot.Tick();                               // bot clients act on the state after the server loop
                 ZRuleProf.Exit(rp);
             }
+            AdaptiveMusic?.EndTick(this);
             ZRuleProf.TickEnd();   // b109: rule tick timer per part, log only (Sim/ZRuleProf.cs)
         }
 
@@ -473,6 +476,7 @@ namespace OpenZ.Sim
         /// <summary>SetHealth crossed to 0: destroyed impassables + ProcessKillObject (zobject.cpp:2215-2231).</summary>
         internal void OnKilled(ZObject o)
         {
+            AdaptiveMusic?.Remove(o);
             if (o.Type == "bridge_vert" || o.Type == "bridge_horz") SetBridgeCentre(o, true);
             if (o.IsBridge && Time > 0) Pathing?.BridgeGone(o);                     // boarding_nb_v1 DV36: vehicles bound over it re-plan now
             if (o.IsProducer) o.StopBuildingProduction();                          // production stops, queue cleared (zbuilding.cpp:275-287)
@@ -490,6 +494,7 @@ namespace OpenZ.Sim
 
         internal void OnRevive(ZObject o)
         {
+            AdaptiveMusic?.Revive(o);
             if (o.Type == "bridge_vert" || o.Type == "bridge_horz") SetBridgeCentre(o, false);
             if (o.IsBridge) Pathing?.BridgeBack(o);                                 // boarding_nb_v1 DV36: the deck may be the faster way now
             Emit(ZEventType.Revived, o);
@@ -687,6 +692,7 @@ namespace OpenZ.Sim
             RemoveObjectFromGroup(o);
             if (o.IsDestroyableImpass) { SetMapImpassables(o, false); }
             foreach (var x in Objects) if (x != o) x.ForgetObject(o);
+            AdaptiveMusic?.Forget(o);
             Objects.Remove(o); byId.Remove(o.Id);
             graveyard[o.Id] = o; graveOrder.Enqueue(o.Id);
             while (graveOrder.Count > 512) graveyard.Remove(graveOrder.Dequeue());
@@ -694,6 +700,7 @@ namespace OpenZ.Sim
 
         void RemoveObjectFromGroup(ZObject o)
         {
+            AdaptiveMusic?.Remove(o);
             if (o.Leader != null) { o.Leader.Minions.Remove(o); o.Leader = null; return; }
             if (o.Minions.Count == 0) return;
             var nl = o.Minions[0];

@@ -36,6 +36,7 @@ namespace OpenZ
 
         static readonly Dictionary<string, string> Tips = new Dictionary<string, string>
         {
+            [OzLoadingMusic.Label] = "LOADING MUSIC|Loop Surge while a map loads. Uses the soundtrack switch and music volume.|",
             ["EDGE SCROLL"] = "EDGE SCROLL|The map scrolls when the mouse touches the edge of the screen. WASD, the arrow keys and the minimap always scroll.|",
             ["HEALTH BARS ON EVERY DAMAGED UNIT"] = "HEALTH BARS ON EVERY DAMAGED UNIT|On: every damaged unit shows its health bar. Off: only selected and hovered units show it.|",
             ["CAMERA SHAKE ON EXPLOSIONS"] = "CAMERA SHAKE ON EXPLOSIONS|The camera shakes on big explosions and heavy hits.|",

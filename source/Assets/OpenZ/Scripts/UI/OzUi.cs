@@ -382,7 +382,7 @@ namespace OpenZ
     public static class OzScenes
     {
         public static readonly string[] MenuNames = { "MainMenu", "OpenZ_Menu", "Menu", "FrontEnd" };
-        public static void Restart() { Time.timeScale = 1f; SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); }
+        public static void Restart() { Time.timeScale = 1f; OzLoadingMusic.Begin(); SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); }
         /// <summary>L02 -> L17 -> main menu (or back to the first level when the front end is not in the build yet).</summary>
         public static void Next()
         {
@@ -390,7 +390,7 @@ namespace OpenZ
             int i = SceneManager.GetActiveScene().buildIndex, n = SceneManager.sceneCountInBuildSettings;
             string next = null;
             for (int k = i + 1; k < n; k++) { var p = SceneUtilityPath(k); if (p.Contains("L17") || p.Contains("L16") || p.Contains("L02")) { next = p; break; } }
-            if (next != null) SceneManager.LoadScene(next);
+            if (next != null) { OzLoadingMusic.Begin(); SceneManager.LoadScene(next); }
             else { PlayerPrefs.SetInt("oz_menu_open_select", 1); MainMenu(); }   // after the last level: back to the level select (guide 9.13)
         }
         public static bool HasMenu { get { foreach (var m in MenuNames) if (Application.CanStreamedLevelBeLoaded(m)) return true; return false; } }

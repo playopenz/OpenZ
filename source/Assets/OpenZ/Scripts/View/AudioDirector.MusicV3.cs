@@ -41,7 +41,7 @@ namespace OpenZ
         /// <summary>OpenZ > Music v3 > Overlay: a small status box in the Game view.</summary>
         public static bool MusicV3Overlay;
 
-        bool MusicV3Owns => musicV3 && game != null && !mv3Failed;
+        bool MusicV3Owns => musicV3 && game != null && !mv3Failed && !AdaptiveMusicOwns;
         MusicCore mv3; UnityMusicOut mv3Out; bool mv3Failed, mv3Retiring;
         readonly MusicDuck zodBusDuck = new MusicDuck();
         float mv3NextRead; FortReading mv3Ours = FortReading.Quiet, mv3Theirs = FortReading.Quiet;
@@ -57,6 +57,7 @@ namespace OpenZ
         {
             var cfg = musicV3Config;
             zodBusDuck.Step(dt, zodSubtleDuck && ZodBriefing.Speaking, AudioListener.pause, cfg.zodAttack, cfg.zodRelease);
+            if (mv3Retiring) { RetireMusicV3(dt); return; }
             if (!MusicV3Owns || game.World == null) { if (mv3 != null) RetireMusicV3(dt); return; }
             if (mv3 == null && !BuildMusicV3()) return;
             var w = game.World;

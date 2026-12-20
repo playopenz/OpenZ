@@ -1,0 +1,42 @@
+diff --git a/Assets/OpenZ/Scripts/View/OzEvilZodBurst.cs b/Assets/OpenZ/Scripts/View/OzEvilZodBurst.cs
+index 4a860a8f..c6662e09 100644
+--- a/Assets/OpenZ/Scripts/View/OzEvilZodBurst.cs
++++ b/Assets/OpenZ/Scripts/View/OzEvilZodBurst.cs
+@@ -103,7 +103,8 @@ namespace OpenZ
+ 
+         int Cut(SkinnedMeshRenderer skin, Vector3 centre)
+         {
+-            var baked = new Mesh { name = "EvilZod baked" }; skin.BakeMesh(baked, true);
++            // Bone matching, fragment radii and ground contacts all use world distances.
++            var baked = new Mesh { name = "EvilZod baked" }; skin.BakeMesh(baked, false);
+             if (baked.vertexCount == 0) { EmptyBakes++; Debug.LogWarning("[OpenZ EvilZod] burst: the bake of " + skin.sharedMesh.name + " gave no points (readable " + skin.sharedMesh.isReadable + "; a built player needs Read/Write on Hero_EvilZod.fbx): no pieces"); Destroy(baked); return 0; }
+             Vector3[] vs = baked.vertices, ns = baked.normals; Vector2[] uv = baked.uv; Vector4[] ts = baked.tangents;
+             var bones = skin.bones; int nv = vs.Length;
+diff --git a/Assets/OpenZ/Scripts/View/OzEvilZodDashLook.cs b/Assets/OpenZ/Scripts/View/OzEvilZodDashLook.cs
+index bb410a37..5a096fb9 100644
+--- a/Assets/OpenZ/Scripts/View/OzEvilZodDashLook.cs
++++ b/Assets/OpenZ/Scripts/View/OzEvilZodDashLook.cs
+@@ -447,7 +447,8 @@ namespace OpenZ
+             }
+             ref var g = ref ghosts[ghostNext]; ghostNext = (ghostNext + 1) % ghosts.Length;
+             if (!g.mesh) { g.mesh = new Mesh { name = "EvilZod afterimage", hideFlags = HideFlags.DontSave }; g.mesh.MarkDynamic(); }
+-            skin.BakeMesh(g.mesh, true);
++            // The trail matrix only applies translation and rotation. Keep the rig scale in the vertices.
++            skin.BakeMesh(g.mesh, false);
+             g.at = Matrix4x4.TRS(skin.transform.position + off, skin.transform.rotation, Vector3.one);
+             var move = Matrix4x4.Translate(off);
+             if (gunT) g.gunAt = move * gunT.localToWorldMatrix;
+diff --git a/Assets/OpenZ/Scripts/View/OzEvilZodFx.cs b/Assets/OpenZ/Scripts/View/OzEvilZodFx.cs
+index 0c0471d5..16afe9c9 100644
+--- a/Assets/OpenZ/Scripts/View/OzEvilZodFx.cs
++++ b/Assets/OpenZ/Scripts/View/OzEvilZodFx.cs
+@@ -485,7 +485,8 @@ namespace OpenZ
+             if (ghosts == null) ghosts = new Ghost[GhostCount];
+             ref var g = ref ghosts[ghostNext]; ghostNext = (ghostNext + 1) % ghosts.Length;
+             if (!g.mesh) { g.mesh = new Mesh { name = "EvilZod ghost" }; g.mesh.MarkDynamic(); }
+-            skin.BakeMesh(g.mesh, true);
++            // The ghost matrix has unit scale, so bake the pose at its drawn size.
++            skin.BakeMesh(g.mesh, false);
+             g.at = Matrix4x4.TRS(skin.transform.position, skin.transform.rotation, Vector3.one);
+             if (gunT) g.gunAt = gunT.localToWorldMatrix;
+             if (slideT) g.slideAt = slideT.localToWorldMatrix;

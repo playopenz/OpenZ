@@ -10,14 +10,13 @@ namespace OpenZ
         readonly AudioSource source;
         readonly AudioLowPassFilter filter;
         readonly AudioClip clip;
-        readonly AdaptiveMusicMixer mixer;
+        readonly AdaptiveMusicPlayback playback;
         bool paused, disposed;
 
-        internal long ElapsedFrames => mixer.ElapsedFrames;
-
-        internal AdaptiveMusicVoice(Transform parent, float[][] tracks, AdaptiveMusicTrack initial, string biome)
+        internal AdaptiveMusicVoice(Transform parent, float[] opening, AdaptiveMusicMixer mixer, AdaptiveMusicTrack demand)
         {
-            mixer = new AdaptiveMusicMixer(tracks, AdaptiveMusicBank.GateFrames, AdaptiveMusicBank.FadeFrames, (int)initial, biome);
+            playback = new AdaptiveMusicPlayback(opening, mixer, AdaptiveMusicBank.BarFrames, AdaptiveMusicBank.FadeFrames);
+            playback.Request(demand);
             host = new GameObject("Adaptive music");
             host.transform.SetParent(parent, false);
             source = host.AddComponent<AudioSource>();
@@ -29,13 +28,14 @@ namespace OpenZ
             source.ignoreListenerPause = false;
             filter = host.AddComponent<AudioLowPassFilter>();
             filter.enabled = false;
-            clip = AudioClip.Create("Reinstrumented common phase", tracks[0].Length / 2, 2,
-                AdaptiveMusicBank.SampleRate, true, mixer.Render);
+            clip = AudioClip.Create("Reinstrumented common phase", AdaptiveMusicBank.ExtendedLoopFrames, 2,
+                AdaptiveMusicBank.SampleRate, true, playback.Render);
             source.clip = clip;
             source.Play();
         }
 
-        internal void Request(AdaptiveMusicTrack track) => mixer.Request(track);
+        internal void SetMixer(AdaptiveMusicMixer mixer) => playback.SetMixer(mixer);
+        internal void Request(AdaptiveMusicTrack track) => playback.Request(track);
 
         internal void Apply(float volume, bool pause, bool lowPass)
         {

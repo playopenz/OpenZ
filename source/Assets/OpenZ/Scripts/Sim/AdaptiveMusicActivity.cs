@@ -1,154 +1,276 @@
 using System;
 using System.Collections.Generic;
 
-namespace OpenZ
+namespace OpenZ.Sim
 {
-    /// <summary>
-    /// Presentation-only recent combat records. Group keys belong to the adapter and must survive
-    /// leader replacement. WINZ.EXE 0x4800e7 counts before decrementing; member removal at
-    /// 0x47f86e suppresses a surviving group until its timer expires. Death is not a timer reset.
-    /// </summary>
-    public sealed class AdaptiveMusicActivity
+    /// <summary>Recent hostile contacts, assessed from each listening team's perspective.</summary>
+    internal sealed class AdaptiveMusicActivity
     {
-        public const int ActivityTicks = 75;
-        public const double ReferenceTickSeconds = 0.056;
+        const double ContactSeconds = 2.75;
+        const double FortSeconds = 4;
+        const double ConsecutiveFightSeconds = 3.75;
+        const double RepeatedFireSeconds = .2;
+        const int FrontRadius = 208;
+        const int LargeFightUnits = 8;
+        const int LargeFightGroups = 3;
+        const int TankFightUnits = 3;
+        const int ApproachRadius = 256;
+        const int FlagRadius = 144;
 
-        struct Record
+        readonly Dictionary<(int Source, int Target), Contact> contacts = new();
+        readonly List<(int Source, int Target)> expired = new();
+        readonly List<Front> fronts = new();
+        readonly VehicleFight[] lastFights = new VehicleFight[9];
+        int frontCount;
+
+        readonly struct Contact
         {
-            public int Bucket, Previous, Next;
-            public bool Suppressed;
-        }
+            internal readonly ZObject Source, Target;
+            internal readonly Team SourceTeam, TargetTeam;
+            internal readonly int X, Y;
+            internal readonly double Time, LastDamage, FirstShot, LastShot;
 
-        readonly Dictionary<int, Record> records = new Dictionary<int, Record>();
-        readonly int[] expiry = new int[ActivityTicks + 1];
-        int currentBucket, activeCount;
-        public int Count { get; private set; }
-        public int RetainedGroups => records.Count;
-
-        public AdaptiveMusicActivity()
-        {
-            for (int i = 0; i < expiry.Length; i++) expiry[i] = -1;
-        }
-
-        void Unlink(Record record)
-        {
-            if (record.Previous < 0) expiry[record.Bucket] = record.Next;
-            else
+            internal Contact(ZObject source, Team sourceTeam, ZObject target, double time,
+                double lastDamage, double firstShot, double lastShot)
             {
-                var previous = records[record.Previous]; previous.Next = record.Next;
-                records[record.Previous] = previous;
+                Source = source;
+                SourceTeam = sourceTeam;
+                Target = target;
+                TargetTeam = target.Owner;
+                X = source == null || target.IsFort ? target.CenterX : (source.CenterX + target.CenterX) / 2;
+                Y = source == null || target.IsFort ? target.CenterY : (source.CenterY + target.CenterY) / 2;
+                Time = time;
+                LastDamage = lastDamage;
+                FirstShot = firstShot;
+                LastShot = lastShot;
             }
-            if (record.Next >= 0)
+        }
+
+        sealed class Front
+        {
+            internal readonly HashSet<int> Units = new();
+            internal readonly HashSet<int> Groups = new();
+            internal readonly HashSet<int> Tanks = new();
+            internal int X, Y;
+            internal bool PlayerVehicle;
+
+            internal void Reset(int x, int y)
             {
-                var next = records[record.Next]; next.Previous = record.Previous;
-                records[record.Next] = next;
+                Units.Clear();
+                Groups.Clear();
+                Tanks.Clear();
+                X = x;
+                Y = y;
+                PlayerVehicle = false;
             }
-        }
 
-        void Schedule(int group, Record record, int ticks)
-        {
-            record.Bucket = (currentBucket + ticks) % expiry.Length;
-            record.Previous = -1; record.Next = expiry[record.Bucket];
-            if (record.Next >= 0)
+            internal void Add(ZObject unit, bool known)
             {
-                var next = records[record.Next]; next.Previous = group;
-                records[record.Next] = next;
+                if (!known || unit == null || !unit.IsUnit) return;
+                Units.Add(unit.Id);
+                Groups.Add((unit.Leader ?? unit).Id);
+                if (unit.Kind == ZKind.Vehicle && (unit.Type is "light" or "medium" or "heavy"))
+                    Tanks.Add(unit.Id);
             }
-            expiry[record.Bucket] = group;
-            records[group] = record;
-        }
 
-        /// <summary>Call for a qualifying activity, including victim damage before removal.</summary>
-        public void Refresh(int group)
-        {
-            if (group < 0) return;
-            bool exists = records.TryGetValue(group, out var record);
-            if (exists)
+            internal void Merge(Front other)
             {
-                if (record.Bucket == (currentBucket + ActivityTicks) % expiry.Length) return;
-                Unlink(record);
+                Units.UnionWith(other.Units);
+                Groups.UnionWith(other.Groups);
+                Tanks.UnionWith(other.Tanks);
+                PlayerVehicle |= other.PlayerVehicle;
             }
-            else activeCount++;
-            Schedule(group, record, ActivityTicks);
         }
 
-        public void MemberRemoved(int group, bool follower, int remainingMembers)
+        struct VehicleFight
         {
-            if (group < 0 || !follower || remainingMembers <= 0) return;
-            if (records.TryGetValue(group, out var record))
+            internal double LastActive, PeakUntil;
+            internal int Opponent;
+            internal bool Active, Seen;
+        }
+
+        internal static bool ActiveUnit(ZObject unit) =>
+            unit.IsUnit && unit.Owner != Team.Neutral && !unit.Destroyed && unit.KillAt < 0;
+
+        internal void Record(ZWorld world, ZObject source, int sourceId, Team sourceTeam, ZObject target, bool damage)
+        {
+            if (sourceTeam == Team.Neutral || target == null || target.Owner == Team.Neutral ||
+                !(target.IsUnit || target.IsFort) || (sourceTeam == target.Owner)) return;
+            var key = (sourceId, target.Id);
+            double lastDamage = damage ? world.Time : double.NegativeInfinity;
+            double firstShot = world.Time;
+            double lastShot = damage ? double.NegativeInfinity : world.Time;
+            if (contacts.TryGetValue(key, out var previous) &&
+                previous.SourceTeam == sourceTeam && previous.TargetTeam == target.Owner)
             {
-                if (!record.Suppressed) activeCount--;
-                record.Suppressed = true;
-                records[group] = record;
+                if (!damage) lastDamage = previous.LastDamage;
+                if (world.Time - previous.LastShot < ContactSeconds)
+                {
+                    firstShot = previous.FirstShot;
+                    if (damage) lastShot = previous.LastShot;
+                }
             }
-            else Schedule(group, new Record { Suppressed = true }, 1);
+            contacts[key] = new Contact(source, sourceTeam, target, world.Time, lastDamage, firstShot, lastShot);
         }
 
-        /// <summary>
-        /// Run once at the beginning of a reference cycle, before applying that cycle's events.
-        /// Empty/expired records can be discarded: the adapter, not this table, owns group identity.
-        /// </summary>
-        public int BeginReferenceTick()
+        internal void Expire(double now)
         {
-            // A timing wheel visits only expiring groups. Refresh moves a group
-            // between intrusive bucket lists; neither path allocates a timer node.
-            Count = activeCount;
-            currentBucket = (currentBucket + 1) % expiry.Length;
-            while (expiry[currentBucket] >= 0)
+            expired.Clear();
+            foreach (var pair in contacts)
             {
-                int key = expiry[currentBucket];
-                var record = records[key];
-                if (!record.Suppressed) activeCount--;
-                Unlink(record);
-                records.Remove(key);
+                var contact = pair.Value;
+                if (now - contact.Time >= (contact.Target.IsFort ? FortSeconds : ContactSeconds)) expired.Add(pair.Key);
             }
-            return Count;
+            foreach (var key in expired) contacts.Remove(key);
         }
 
-        public void Reset()
+        Front FrontAt(int x, int y, int source, int target)
         {
-            records.Clear();
-            for (int i = 0; i < expiry.Length; i++) expiry[i] = -1;
-            Count = activeCount = currentBucket = 0;
+            Front joined = null;
+            int nearby = -1;
+            for (int i = 0; i < frontCount; i++)
+            {
+                var front = fronts[i];
+                if (front.Units.Contains(source) || front.Units.Contains(target))
+                {
+                    if (joined == null) joined = front;
+                    else
+                    {
+                        joined.Merge(front);
+                        fronts[i] = fronts[--frontCount];
+                        fronts[frontCount] = front;
+                        nearby = -1;
+                        i--;
+                    }
+                    continue;
+                }
+                int dx = x - front.X, dy = y - front.Y;
+                if (nearby < 0 && dx * dx + dy * dy <= FrontRadius * FrontRadius) nearby = i;
+            }
+            if (joined != null) return joined;
+            if (nearby >= 0) return fronts[nearby];
+            if (frontCount == fronts.Count) fronts.Add(new Front());
+            var next = fronts[frontCount++];
+            next.Reset(x, y);
+            return next;
         }
-    }
 
-    /// <summary>
-    /// Sample-exact common phase for the authored tracks. Changing intensity never resets phase.
-    /// The host advances this clock only while playback runs, independently of simulation speed.
-    /// </summary>
-    public sealed class AdaptiveMusicGrid
-    {
-        public int SampleRate { get; }
-        public long LoopSamples { get; }
-        public long GateSamples { get; }
-        public long ElapsedSamples { get; private set; }
-        public long PositionSamples => ElapsedSamples % LoopSamples;
-
-        public AdaptiveMusicGrid(int sampleRate, long loopSamples, long gateSamples)
+        internal AdaptiveMusicTrack Read(ZWorld world, Team team)
         {
-            if (sampleRate <= 0 || loopSamples <= 0 || gateSamples <= 0 || loopSamples % gateSamples != 0)
-                throw new ArgumentOutOfRangeException(nameof(gateSamples), "The loop must contain whole musical gates.");
-            SampleRate = sampleRate;
-            LoopSamples = loopSamples;
-            GateSamples = gateSamples;
+            frontCount = 0;
+            bool fortAttack = false, fortDefense = false;
+            int vehicleOpponent = -1;
+            double latestVehicleContact = double.NegativeInfinity;
+            foreach (var contact in contacts.Values)
+            {
+                bool sourceAlly = (team == contact.SourceTeam);
+                bool targetAlly = (team == contact.TargetTeam);
+                if (sourceAlly == targetAlly) continue;
+                bool sourceKnown = sourceAlly || contact.Source != null;
+                bool targetKnown = true;
+                double observedAt = sourceKnown ? contact.Time : contact.LastDamage;
+                if (world.Time - observedAt >= (contact.Target.IsFort ? FortSeconds : ContactSeconds)) continue;
+                if (contact.Target.IsFort)
+                {
+                    if (targetAlly) fortDefense = true;
+                    else if (targetKnown) fortAttack = true;
+                    continue;
+                }
+                if (!targetKnown && sourceAlly) continue;
+
+                bool underFire = world.Time - contact.LastDamage < ContactSeconds || sourceKnown &&
+                    (contact.Source?.Kind == ZKind.Vehicle || contact.LastShot - contact.FirstShot >= RepeatedFireSeconds);
+                bool playerVehicle = contact.SourceTeam == team && contact.Source?.Kind == ZKind.Vehicle ||
+                    contact.TargetTeam == team && contact.Target.Kind == ZKind.Vehicle && underFire;
+                // An incoming hit is observable. A hidden shooter contributes no identity,
+                // position, tank count or distinct front of its own.
+                int x = sourceKnown ? contact.X : contact.Target.CenterX;
+                int y = sourceKnown ? contact.Y : contact.Target.CenterY;
+                int source = sourceKnown ? contact.Source?.Id ?? -1 : -1;
+                var front = FrontAt(x, y, source, contact.Target.Id);
+                front.Add(contact.Source, sourceKnown);
+                front.Add(contact.Target, targetKnown);
+                front.PlayerVehicle |= playerVehicle;
+                if (playerVehicle && observedAt > latestVehicleContact)
+                {
+                    latestVehicleContact = observedAt;
+                    vehicleOpponent = sourceAlly ? contact.Target.Id : source;
+                }
+            }
+
+            int vehicleFronts = 0;
+            bool majorFight = false;
+            for (int i = 0; i < frontCount; i++)
+            {
+                var front = fronts[i];
+                if (front.PlayerVehicle) vehicleFronts++;
+                majorFight |= front.Units.Count >= LargeFightUnits && front.Groups.Count >= LargeFightGroups ||
+                    front.PlayerVehicle && front.Tanks.Count >= TankFightUnits;
+            }
+            bool consecutive = UpdateVehicleFight(team, world.Time, vehicleFronts > 0, vehicleOpponent, latestVehicleContact);
+            if (fortDefense) return AdaptiveMusicTrack.FortDefense;
+            if (fortAttack) return AdaptiveMusicTrack.FortAttack;
+            if (majorFight || vehicleFronts >= 2 || consecutive) return AdaptiveMusicTrack.TotalWar;
+            if (vehicleFronts > 0) return AdaptiveMusicTrack.Battle;
+            if (frontCount > 0) return AdaptiveMusicTrack.Combat;
+            return Approach(world, team);
         }
 
-        public void Advance(long samples)
+        bool UpdateVehicleFight(Team team, double now, bool active, int opponent, double latestContact)
         {
-            if (samples < 0) throw new ArgumentOutOfRangeException(nameof(samples));
-            ElapsedSamples = checked(ElapsedSamples + samples);
+            ref var fight = ref lastFights[(int)team];
+            if (active)
+            {
+                // A fresh opponent after a break marks another engagement. A slow reload
+                // against the same target doesn't count as a second fight.
+                if (!fight.Active && fight.Seen && opponent >= 0 && opponent != fight.Opponent &&
+                    latestContact - fight.LastActive <= ConsecutiveFightSeconds)
+                    fight.PeakUntil = latestContact + ContactSeconds;
+                fight.Seen = true;
+                fight.LastActive = latestContact;
+                fight.Opponent = opponent;
+            }
+            fight.Active = active;
+            return active && now < fight.PeakUntil;
         }
 
-        /// <summary>First boundary at or after the scheduling lead, in the unwrapped timeline.</summary>
-        public long NextGate(long leadSamples)
+        static AdaptiveMusicTrack Approach(ZWorld world, Team team)
         {
-            if (leadSamples < 0) throw new ArgumentOutOfRangeException(nameof(leadSamples));
-            long earliest = checked(ElapsedSamples + leadSamples);
-            long remainder = earliest % GateSamples;
-            return remainder == 0 ? earliest : checked(earliest + GateSamples - remainder);
-        }
+            var target = AdaptiveMusicTrack.Mobilization;
+            var units = world.Objects;
+            foreach (var unit in units)
+            {
+                if (unit.Owner != team || !ActiveUnit(unit)) continue;
+                foreach (var enemy in units)
+                {
+                    if (!ActiveUnit(enemy) || (team == enemy.Owner)) continue;
+                    int dx = enemy.CenterX - unit.CenterX, dy = enemy.CenterY - unit.CenterY;
+                    int distance = dx * dx + dy * dy;
+                    if (distance > ApproachRadius * ApproachRadius) continue;
+                    bool aimed = unit.AttackObject == enemy || enemy.AttackObject == unit ||
+                        unit.Waypoints.Count > 0 && unit.Waypoints[0].mode == WpMode.Attack &&
+                        unit.Waypoints[0].refId == enemy.Id;
+                    bool closing = (unit.Dx - enemy.Dx) * dx + (unit.Dy - enemy.Dy) * dy > 0;
+                    if ((!aimed && !closing)) continue;
+                    int reach = Math.Min(ApproachRadius, Math.Max(unit.AttackRadius, enemy.AttackRadius) + 32);
+                    if (distance <= reach * reach && !world.EngageBarrierBetween(unit.CenterX, unit.CenterY, enemy.CenterX, enemy.CenterY))
+                        return AdaptiveMusicTrack.Skirmish;
+                    target = AdaptiveMusicTrack.Tension;
+                }
+            }
+            if (target == AdaptiveMusicTrack.Tension) return target;
 
-        public void Reset() => ElapsedSamples = 0;
+            foreach (var flag in world.Flags)
+            {
+                if (flag.Owner != team) continue;
+                foreach (var enemy in units)
+                {
+                    if (!ActiveUnit(enemy) || (team == enemy.Owner)) continue;
+                    int dx = flag.CenterX - enemy.CenterX, dy = flag.CenterY - enemy.CenterY;
+                    if (dx * dx + dy * dy <= FlagRadius * FlagRadius && enemy.Dx * dx + enemy.Dy * dy > 0) return AdaptiveMusicTrack.Tension;
+                }
+            }
+            return target;
+        }
     }
 }

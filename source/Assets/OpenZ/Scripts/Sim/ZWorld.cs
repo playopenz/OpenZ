@@ -74,8 +74,13 @@ namespace OpenZ.Sim
         readonly Dictionary<int, ZObject> graveyard = new Dictionary<int, ZObject>(); readonly Queue<int> graveOrder = new Queue<int>();
         public ZObject GetAny(int id) => byId.TryGetValue(id, out var o) ? o : graveyard.TryGetValue(id, out var d) ? d : null;
 
-        public void Emit(ZEventType t, ZObject a, ZObject b = null, int x = 0, int y = 0, float value = 0, int radius = 0, bool flag = false, bool flag2 = false) =>
+        public void Emit(ZEventType t, ZObject a, ZObject b = null, int x = 0, int y = 0, float value = 0, int radius = 0, bool flag = false, bool flag2 = false)
+        {
+            if (a != null && b != null && t is ZEventType.Hitscan or ZEventType.MissileFired or
+                ZEventType.DriverShot or ZEventType.ElectroBolt)
+                AdaptiveMusic?.Contact(this, a, a.Id, a.Owner, b);
             Events.Add(new ZEvent { type = t, objId = a?.Id ?? -1, otherId = b?.Id ?? -1, x = x, y = y, value = value, radius = radius, flag = flag, flag2 = flag2, end = Time + value });
+        }
 
         /// <summary>zmap.cpp:2004-2034 InitPathfinding from the tile classes, then vehicle wide weights.</summary>
         void InitPathfinding()
@@ -348,7 +353,6 @@ namespace OpenZ.Sim
         {
             ZRuleProf.TickBegin(); TickIndex++;                                                            // electrobot_v1 DV45: the stun / tesla clock (ZObject.Electro.cs)
             Time += dt;
-            AdaptiveMusic?.BeginTick(Time);
             L17CrewsTick();
             ScuffleUnits();
             for (int i = 0; i < Objects.Count;)                                     // delete objects marked kill-me
@@ -457,6 +461,7 @@ namespace OpenZ.Sim
                 int dmg = CoverBlast(o, BlastHit(m, o, ratio)), hp0 = o.Health;     // DV104: a thrown grenade on the target's body = its own damage, only in its area = Zod's less one tenth; every other blast and the rule off: Zod's line (ZWorld.GrenadeBoost.cs); DV122: a kneeling / lying sniper takes less of it (Sim/ZObject.ProneTarget.cs)
                 if (o.IsFortDefender && o.FortDefenderInNest && mag > ZWorld.FortDefenderNestPx) dmg /= ZWorld.FortDefenderNestCover;
                 o.DamageHealth(dmg);
+                if (o.Health < hp0) AdaptiveMusic?.Contact(this, GetAny(m.attackerId), m.attackerId, m.team, o, true);
                 if (m.team != Team.Neutral && o.Health < hp0) { o.LastEnemyHit = Time; if (o.IsFort) { o.FortGunTakeHit(dmg); o.NoteFortAttack(m.attackerId, m.x, m.y); } }   // combat_nb_v1: NB31 hit time, DV25 the gun shares the fort's hits; fort_defender_v1 DV41: the attack's side
                 o.LastMissileHit = Time;
                 UpdateObjectHealth(o, m.attackerId);
@@ -476,7 +481,6 @@ namespace OpenZ.Sim
         /// <summary>SetHealth crossed to 0: destroyed impassables + ProcessKillObject (zobject.cpp:2215-2231).</summary>
         internal void OnKilled(ZObject o)
         {
-            AdaptiveMusic?.Remove(o);
             if (o.Type == "bridge_vert" || o.Type == "bridge_horz") SetBridgeCentre(o, true);
             if (o.IsBridge && Time > 0) Pathing?.BridgeGone(o);                     // boarding_nb_v1 DV36: vehicles bound over it re-plan now
             if (o.IsProducer) o.StopBuildingProduction();                          // production stops, queue cleared (zbuilding.cpp:275-287)
@@ -494,7 +498,6 @@ namespace OpenZ.Sim
 
         internal void OnRevive(ZObject o)
         {
-            AdaptiveMusic?.Revive(o);
             if (o.Type == "bridge_vert" || o.Type == "bridge_horz") SetBridgeCentre(o, false);
             if (o.IsBridge) Pathing?.BridgeBack(o);                                 // boarding_nb_v1 DV36: the deck may be the faster way now
             Emit(ZEventType.Revived, o);
@@ -692,7 +695,6 @@ namespace OpenZ.Sim
             RemoveObjectFromGroup(o);
             if (o.IsDestroyableImpass) { SetMapImpassables(o, false); }
             foreach (var x in Objects) if (x != o) x.ForgetObject(o);
-            AdaptiveMusic?.Forget(o);
             Objects.Remove(o); byId.Remove(o.Id);
             graveyard[o.Id] = o; graveOrder.Enqueue(o.Id);
             while (graveOrder.Count > 512) graveyard.Remove(graveOrder.Dequeue());
@@ -700,7 +702,6 @@ namespace OpenZ.Sim
 
         void RemoveObjectFromGroup(ZObject o)
         {
-            AdaptiveMusic?.Remove(o);
             if (o.Leader != null) { o.Leader.Minions.Remove(o); o.Leader = null; return; }
             if (o.Minions.Count == 0) return;
             var nl = o.Minions[0];

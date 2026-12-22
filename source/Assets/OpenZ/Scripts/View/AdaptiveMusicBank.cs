@@ -9,6 +9,8 @@ namespace OpenZ
     public static class AdaptiveMusicBank
     {
         public const int SampleRate = 48000, LoopFrames = 5760000, GateFrames = 180000, FadeFrames = 2160;
+        public const int BarFrames = GateFrames / 2;
+        public const int OpeningFrames = 30 * SampleRate;
         public const int ExtendedLoopFrames = 180 * SampleRate;
         static readonly string[] Names = { "Mobilization", "Tension", "Skirmish", "Combat", "Battle", "Total-War", "Fort-Attack", "Fort-Defense" };
 
@@ -18,7 +20,7 @@ namespace OpenZ
             string attack = Path.Combine(directory, "Fort-Attack-Bed.wav");
             string defense = Path.Combine(directory, "Fort-Defense-Bed.wav");
             bool bridge = string.Equals(new DirectoryInfo(directory).Name, "Desert", StringComparison.OrdinalIgnoreCase)
-                && File.Exists(attack) && File.Exists(defense);
+                && !File.Exists(Path.Combine(directory, "00-Intro.wav")) && File.Exists(attack) && File.Exists(defense);
             var tracks = new float[bridge ? 10 : 8][];
             for (int i = 0; i < tracks.Length; i++)
             {
@@ -32,7 +34,11 @@ namespace OpenZ
             return tracks;
         }
 
-        public static float[] ReadTrack(string path, CancellationToken cancellation)
+        public static float[] ReadTrack(string path, CancellationToken cancellation) => ReadPcm24(path, cancellation, opening: false);
+
+        public static float[] ReadOpening(string path, CancellationToken cancellation) => ReadPcm24(path, cancellation, opening: true);
+
+        static float[] ReadPcm24(string path, CancellationToken cancellation, bool opening)
         {
             using (var stream = File.OpenRead(path))
             using (var reader = new BinaryReader(stream, Encoding.ASCII))
@@ -72,8 +78,10 @@ namespace OpenZ
                     }
                     else if (kind == 0x61746164)
                     {
-                        if (audio >= 0 || (size != LoopFrames * 6 && size != ExtendedLoopFrames * 6))
-                            throw new InvalidDataException("Adaptive track must contain 120 or 180 seconds: " + path);
+                        bool validLength = opening ? size == OpeningFrames * 6 :
+                            size == LoopFrames * 6 || size == ExtendedLoopFrames * 6;
+                        if (audio >= 0 || !validLength)
+                            throw new InvalidDataException("Unexpected adaptive music duration: " + path);
                         frames = (int)(size / 6);
                         audio = stream.Position;
                     }

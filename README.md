@@ -20,7 +20,7 @@
 </p>
 
 <h2 align="center">
-  <a href="https://github.com/playopenz/OpenZ/releases/latest">Download OpenZ 1.7 for Windows (free, with the OpenZ Launcher)</a>
+  <a href="https://github.com/playopenz/OpenZ/releases/latest">Download OpenZ 1.7.1 for Windows (free, with the OpenZ Launcher)</a>
 </h2>
 
 <p align="center">
@@ -31,7 +31,7 @@
 
 <p align="center">
   Download all five Windows ZIPs, extract them into the same folder and run <code>OpenZ Launcher.exe</code>.<br>
-  Already have the Windows launcher? Choose <b>UPDATE</b> to get 1.7.<br>
+  Already have the Windows launcher? Choose <b>UPDATE</b> to get 1.7.1.<br>
   No account, nothing to buy.<br>
   <a href="#how-to-install">How to install</a> ·
   <a href="docs/CONTROLS.md">Controls</a> ·
@@ -439,19 +439,19 @@ and sharing, keys and tips for balance testing.
 
 ## How to install
 
-**Already playing on Windows?** Start `OpenZ Launcher.exe` in your existing 1.5 or 1.6 folder and choose **UPDATE**. Keep at least 35 GB free and leave the game closed until the update finishes. The folder keeps its old name. Check the installed version in the launcher.
+**Already playing on Windows?** Start `OpenZ Launcher.exe` in your existing 1.5, 1.6 or 1.7 folder and choose **UPDATE**. Keep at least 35 GB free and leave the game closed until the update finishes. The folder keeps its old name. Check the installed version in the launcher.
 
 **New Windows installation, x64 IL2CPP Release**  
-Download all five `OpenZ_1.7_win64_part…_of_5.zip` archives from the [1.7 release](https://github.com/playopenz/OpenZ/releases/tag/v1.7). Extract each one to the same destination. Open the resulting `OpenZ_1.7_win64` folder, run `OpenZ Launcher.exe` and choose **PLAY**. Allow 30 GB free for the downloads and installation together.
+Download all five `OpenZ_1.7.1_win64_part…_of_5.zip` archives from the [1.7.1 release](https://github.com/playopenz/OpenZ/releases/tag/v1.7.1). Extract each one to the same destination. Open the resulting `OpenZ_1.7.1_win64` folder, run `OpenZ Launcher.exe` and choose **PLAY**. Allow 30 GB free for the downloads and installation together.
 
 **Linux and macOS**  
-Download every part for your platform to an empty folder. The 1.6 Linux and Mac releases need a fresh install. Keep the old folder until you have checked your saved games and settings. Start 1.7 through the included launcher to check for future signed releases.
+On Linux 1.7, close the game and run `./OpenZ-Launcher --update` from the existing game folder. For a fresh install or an upgrade from 1.6, download all parts for [Linux 1.7.1](https://github.com/playopenz/OpenZ/releases/tag/v1.7.1) or [Mac 1.7](https://github.com/playopenz/OpenZ/releases/tag/v1.7) to an empty folder. Keep your old folder until you have checked your saved games and settings.
 
 **Linux x86-64, IL2CPP Release (experimental).** Use hardware graphics acceleration. With software rendering, the intro can stutter or skip on first launch. Open a terminal in the folder with all three Linux parts and run
 
 ```sh
-cat OpenZ_1.7_linux_part?_of_?.tar.xz | tar -xJf -
-cd OpenZ_1.7_linux
+cat OpenZ_1.7.1_linux_part?_of_3.tar.xz | tar -xJf -
+cd OpenZ_1.7.1_linux
 ./OpenZ-Launcher
 ```
 
@@ -463,10 +463,10 @@ open "OpenZ_1.7_mac/Launch OpenZ.command"
 ```
 
 **Check your download**  
-The launcher checks the signature on [RELEASE_SHA256.txt](https://github.com/playopenz/OpenZ/releases/download/v1.7/RELEASE_SHA256.txt) when updating. For a manual download, compare the SHA-256 of every part with the list before unpacking it.
+The launcher verifies the signed file list when updating. For a manual download, compare the SHA-256 of every part with the list for [Windows and Linux 1.7.1](https://github.com/playopenz/OpenZ/releases/download/v1.7.1/RELEASE_SHA256.txt) or [Mac 1.7](https://github.com/playopenz/OpenZ/releases/download/v1.7/RELEASE_SHA256.txt) before unpacking it.
 
 **Building from source**  
-Extract all eight `OpenZ_1.7_source_partN.zip` files to the same empty destination. Read the README in `OpenZ_1.7_source` before opening the Unity project. GitHub’s automatic source archives contain earlier code and omit the game media.
+Extract all eight `OpenZ_1.7_source_partN.zip` files to the same empty destination. For Windows or Linux 1.7.1, apply the matching [platform patch](https://github.com/playopenz/OpenZ/releases/tag/v1.7.1) to a fresh copy of the 1.7 project. Read the README in `OpenZ_1.7_source` before opening the Unity project. GitHub’s automatic source archives contain earlier code and omit the game media.
 
 
 **New to Z?** Read [how to play and all the controls](docs/CONTROLS.md), or open CONTROLS in the game's main menu.

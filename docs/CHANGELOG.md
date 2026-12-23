@@ -1,5 +1,47 @@
 # OpenZ change log
 
+## What's new in 1.7
+
+https://github.com/user-attachments/assets/5c74f724-0bae-4c86-a7b0-9f22b59ce2c4
+
+**The full campaign is here.** OpenZ has grown from 6 missions to all 20. Start with a handful of Grunts in *Virgin Soldiers* or jump straight into *Z*, where all eight bridges are already blown. Bring a crane.
+
+### Highlights
+
+- **14 new missions.** Fight through five worlds, four battles each, as Red or Blue. Each army has its own victory record.
+- **7 rebuilt robot models.** Grunt, Psycho, Tough, Sniper, Pyro, Laser and Electrobot all have new models and poses, right down to how they hold their weapons.
+- **All campaign cutscenes.** Ten new mission openings, separate finales for Red and Blue and two new EvilZod victories. Win *Heavy Metal* as Blue to see what he packed. Win level 16, *Jungle*, to see what his sidekick found on the world map.
+- **Zod on a motorcycle.** With heroes enabled, the General rides into *Virgin Soldiers* and *Z* with a shotgun. He can aim to the side while speeding past a target.
+- **Armed hovercraft.** With campaign vehicles enabled, two empty hovercraft wait on opposite banks in *Desert Islands*. Get a robot behind the controls and take the fight across the water.
+- **40 mission flybys.** Get a preview from your own side of every battlefield, with more than six minutes of footage across the campaign.
+
+### Five worlds, five ways to fight
+
+**Desert · Levels 1–4**  
+Take your first flag in *Virgin Soldiers*, fight over the bridge in *Death Valley* and race for the hovercraft in *Desert Islands*. Layered sand, moving brush, worn bridges and new lighting give the desert a fresh look.
+
+**Volcanic · Levels 5–8**  
+*Hot Nuts*, *Sooty Bolts* and *Molten Kombat* join *Volcano*. Follow the roads through black rock and glowing lava. In the last battle, streetlights mark the approaches to a foundry after dark. Both crossings matter.
+
+**Arctic · Levels 9–12**  
+Fight for the causeways in *Slippery Jim*, risk a tank on the breakable ice in a redesigned version of *The Wall*, then push through *Chilly Willy* to the thawing banks and warm springs of *Heavy Metal*. Snow and storms now reach all four Arctic missions.
+
+**Jungle · Levels 13–16**  
+*Hot N Steamy*, *Restoration* and *Swamp Fever* take the fight past flooded temples, huts and swamp channels. Look for monkeys in the trees, parrots overhead and crocodiles in the water.
+
+**City · Levels 17–20**  
+Fight through the ruined docks of *Mayhem*, past shipwrecks, broken freight lines and campfires. Then comes *Z*. With every bridge down at the start, which crossing do you rebuild first?
+
+### Look closer
+
+Watch the Psycho’s six barrels spin as he fires. Check the crews riding in your vehicles. Leave a robot by a quiet riverbank long enough and he might go fishing. When the last fort falls, three new camera moves follow the blast from the collapsing towers to the top of the mushroom cloud.
+
+The new robot and desert designs are on by default. Switch **Robot Style** and **Desert Style** independently between V1 and V2 in **Options > Graphics**, even during a match.
+
+The optional starting shuttle now covers six more missions, Levels 1, 4, 8, 12, 13 and 19. Pick a landing spot behind the front line and fly a squad in.
+
+**Win Level 20 with both armies to see both endings.**
+
 ## OpenZ 1.6 (8 Dec 2026)
 
 OpenZ is a free remake of the original Z (The Bitmap Brothers, 1996), the real-time strategy game where flags and territory decide the battle and time is the only resource. Version 1.6 brings THE WALL, level 10 of Z rebuilt in 3D: a frozen land cut by open water, where only a few ice fords lead across and every crossing is a gamble. Add snow storms, penguins, two new briefings, the GENERAL rank within reach at last, a repair station that fits the big tanks, a new TERRITORY BORDERS option, faster big battles and many fixes.

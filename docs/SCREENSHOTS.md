@@ -3,6 +3,35 @@
 All screenshots are straight from the game. Click one to open it full size.
 
 <table>
+  <tr>
+    <td width="50%"><a href="../media/screenshots/full/openz17-fort-blast.png"><img src="../media/screenshots/web/openz17-fort-blast.jpg" alt="A fireball rises above the walls of the last fort." width="100%"></a></td>
+    <td width="50%"><a href="../media/screenshots/full/openz17-arctic-channels.jpg"><img src="../media/screenshots/web/openz17-arctic-channels.jpg" alt="Red and blue troops clash across the frozen channels below a blue fort." width="100%"></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="../media/screenshots/full/openz17-jungle-night.jpg"><img src="../media/screenshots/web/openz17-jungle-night.jpg" alt="Streetlights illuminate a nighttime battle in the jungle." width="100%"></a></td>
+    <td width="50%"><a href="../media/screenshots/full/openz17-volcanic-crossing.jpg"><img src="../media/screenshots/web/openz17-volcanic-crossing.jpg" alt="A tank explodes on the bridge between two lava pools." width="100%"></a></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="33%"><a href="../media/screenshots/full/openz17-city-siege.jpg"><img src="../media/screenshots/web/openz17-city-siege.jpg" alt="A rocket arcs past a blue fort during a night attack." width="100%"></a></td>
+    <td width="33%"><a href="../media/screenshots/full/openz17-desert-river.jpg"><img src="../media/screenshots/web/openz17-desert-river.jpg" alt="Two squads exchange gunfire across a desert bridge." width="100%"></a></td>
+    <td width="33%"><a href="../media/screenshots/full/openz17-jungle-ruins.jpg"><img src="../media/screenshots/web/openz17-jungle-ruins.jpg" alt="The jungle closes around the old ruins." width="100%"></a></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="../media/screenshots/full/openz17-arctic-bridge.jpg"><img src="../media/screenshots/web/openz17-arctic-bridge.jpg" alt="A crossing cuts across deep blue water in the Arctic." width="100%"></a></td>
+    <td width="33%"><a href="../media/screenshots/full/openz17-desert-hovercraft.jpg"><img src="../media/screenshots/web/openz17-desert-hovercraft.jpg" alt="Red and blue hovercraft exchange fire across dark water." width="100%"></a></td>
+    <td width="33%"><a href="../media/screenshots/full/openz17-volcanic-bases.jpg"><img src="../media/screenshots/web/openz17-volcanic-bases.jpg" alt="Two forts overlook a firefight between rivers of lava." width="100%"></a></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="../media/screenshots/full/openz17-arctic-springs.jpg"><img src="../media/screenshots/web/openz17-arctic-springs.jpg" alt="Snow gives way to the thawing banks of a spring." width="100%"></a></td>
+    <td width="33%"><a href="../media/screenshots/full/openz17-jungle-marsh.jpg"><img src="../media/screenshots/web/openz17-jungle-marsh.jpg" alt="Explosions light up a marshland battle." width="100%"></a></td>
+    <td width="33%"><a href="../media/screenshots/full/openz17-city-tanks.jpg"><img src="../media/screenshots/web/openz17-city-tanks.jpg" alt="Tanks trade fire at a city intersection under streetlights." width="100%"></a></td>
+  </tr>
+</table>
+
+<table>
 <tr><td width="50%"><a href="../media/screenshots/full/openz_screenshot_83.jpg"><img src="../media/screenshots/web/openz_screenshot_83.jpg" alt="OpenZ 1.6 screenshot"></a></td><td width="50%"><a href="../media/screenshots/full/openz_screenshot_84.jpg"><img src="../media/screenshots/web/openz_screenshot_84.jpg" alt="OpenZ 1.6 screenshot"></a></td></tr>
 <tr><td width="50%"><a href="../media/screenshots/full/openz_screenshot_85.jpg"><img src="../media/screenshots/web/openz_screenshot_85.jpg" alt="OpenZ 1.6 screenshot"></a></td><td width="50%"><a href="../media/screenshots/full/openz_screenshot_86.jpg"><img src="../media/screenshots/web/openz_screenshot_86.jpg" alt="OpenZ 1.6 screenshot"></a></td></tr>
 <tr><td width="50%"><a href="../media/screenshots/full/openz_screenshot_87.jpg"><img src="../media/screenshots/web/openz_screenshot_87.jpg" alt="OpenZ 1.6 screenshot"></a></td><td width="50%"><a href="../media/screenshots/full/openz_screenshot_88.jpg"><img src="../media/screenshots/web/openz_screenshot_88.jpg" alt="OpenZ 1.6 screenshot"></a></td></tr>

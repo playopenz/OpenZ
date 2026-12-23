@@ -74,6 +74,17 @@ Fight for the causeways in *Slippery Jim*, risk a tank on the breakable ice in a
 **City · Levels 17–20**  
 Fight through the ruined docks of *Mayhem*, past shipwrecks, broken freight lines and campfires. Then comes *Z*. With every bridge down at the start, which crossing do you rebuild first?
 
+<table>
+  <tr>
+    <td width="50%"><a href="media/screenshots/full/openz17-fort-blast.png"><img src="media/screenshots/web/openz17-fort-blast.jpg" alt="A fireball rises above the walls of the last fort." width="100%"></a></td>
+    <td width="50%"><a href="media/screenshots/full/openz17-arctic-channels.jpg"><img src="media/screenshots/web/openz17-arctic-channels.jpg" alt="Red and blue troops clash across the frozen channels below a blue fort." width="100%"></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="media/screenshots/full/openz17-jungle-night.jpg"><img src="media/screenshots/web/openz17-jungle-night.jpg" alt="Streetlights illuminate a nighttime battle in the jungle." width="100%"></a></td>
+    <td width="50%"><a href="media/screenshots/full/openz17-volcanic-crossing.jpg"><img src="media/screenshots/web/openz17-volcanic-crossing.jpg" alt="A tank explodes on the bridge between two lava pools." width="100%"></a></td>
+  </tr>
+</table>
+
 ### Look closer
 
 Watch the Psycho’s six barrels spin as he fires. Check the crews riding in your vehicles. Leave a robot by a quiet riverbank long enough and he might go fishing. When the last fort falls, three new camera moves follow the blast from the collapsing towers to the top of the mushroom cloud.
@@ -379,7 +390,30 @@ and enjoy the battlefield in full 3D from any angle, right in the game.
   </tr>
 </table>
 
-<p align="center"><b><a href="docs/SCREENSHOTS.md">More screenshots (all 89)</a></b></p>
+<details>
+<summary><b>See more screenshots</b></summary>
+
+<table>
+  <tr>
+    <td width="33%"><a href="media/screenshots/full/openz17-city-siege.jpg"><img src="media/screenshots/web/openz17-city-siege.jpg" alt="A rocket arcs past a blue fort during a night attack." width="100%"></a></td>
+    <td width="33%"><a href="media/screenshots/full/openz17-desert-river.jpg"><img src="media/screenshots/web/openz17-desert-river.jpg" alt="Two squads exchange gunfire across a desert bridge." width="100%"></a></td>
+    <td width="33%"><a href="media/screenshots/full/openz17-jungle-ruins.jpg"><img src="media/screenshots/web/openz17-jungle-ruins.jpg" alt="The jungle closes around the old ruins." width="100%"></a></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="media/screenshots/full/openz17-arctic-bridge.jpg"><img src="media/screenshots/web/openz17-arctic-bridge.jpg" alt="A crossing cuts across deep blue water in the Arctic." width="100%"></a></td>
+    <td width="33%"><a href="media/screenshots/full/openz17-desert-hovercraft.jpg"><img src="media/screenshots/web/openz17-desert-hovercraft.jpg" alt="Red and blue hovercraft exchange fire across dark water." width="100%"></a></td>
+    <td width="33%"><a href="media/screenshots/full/openz17-volcanic-bases.jpg"><img src="media/screenshots/web/openz17-volcanic-bases.jpg" alt="Two forts overlook a firefight between rivers of lava." width="100%"></a></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="media/screenshots/full/openz17-arctic-springs.jpg"><img src="media/screenshots/web/openz17-arctic-springs.jpg" alt="Snow gives way to the thawing banks of a spring." width="100%"></a></td>
+    <td width="33%"><a href="media/screenshots/full/openz17-jungle-marsh.jpg"><img src="media/screenshots/web/openz17-jungle-marsh.jpg" alt="Explosions light up a marshland battle." width="100%"></a></td>
+    <td width="33%"><a href="media/screenshots/full/openz17-city-tanks.jpg"><img src="media/screenshots/web/openz17-city-tanks.jpg" alt="Tanks trade fire at a city intersection under streetlights." width="100%"></a></td>
+  </tr>
+</table>
+
+</details>
+
+<p align="center"><b><a href="docs/SCREENSHOTS.md">More screenshots (all 102)</a></b></p>
 
 ## Unit editor (version 1.2 and later)
 

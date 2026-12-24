@@ -143,6 +143,7 @@ namespace OpenZ
             SetParkingKeepOut(map.text, level);                                                          // DV66: no vehicle parked on a lamp / sign / hydrant (ZWorld.ExitLanes.cs)
             OzLevelStatics.NewWorld();
             World = ZWorld.Create(st.text, map.text, seed, ParkedStartOn(level));                 // DV32 L17 start vehicles parked empty
+            World.Pathing.TravelTimeRouting = PlayerPrefs.GetInt("oz_zod_exact", 0) == 0;
             if (blueBot) World.Bots.Add(new ZBot(World, Team.Blue, seed + 101) { Difficulty = BotDifficulty(Team.Blue) });   // same seeding as the headless bot match
             if (redBot) World.Bots.Add(new ZBot(World, Team.Red, seed) { Difficulty = BotDifficulty(Team.Red) });
             foreach (var b in World.Bots) Debug.Log($"[OpenZ] CPU {b.Team}: {b.Difficulty}{(b.Difficulty == ZBotDifficulty.Easy ? $" (waits {ZBot.EASY_START_DELAY:0} s, max wave {ZBot.EASY_MAX_WAVE}, max attackers {ZBot.EASY_MAX_ATTACKERS})" : " (Zod bot)")}");

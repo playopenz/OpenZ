@@ -137,7 +137,19 @@ namespace OpenZ
             var kbd = UnityEngine.InputSystem.Keyboard.current;
             bool queuing = (kbd != null && kbd.shiftKey.isPressed) || input.Pending.Count > 0;
             bool showPath = queuing || now - Mathf.Max(input.SelectTime, input.MarkerTime) < 3f;
-            foreach (var o in input.Selection)
+            var selection = input.Selection;
+            var preview = input.UpdateMovePreview();
+            bool showingPreview = preview?.Points?.Count > 0;
+            if (showingPreview) DrawMovePreview(g, preview);
+            bool showMoveRoute = g.World.Pathing?.TravelTimeRouting == true;
+            bool groupRoute = showMoveRoute && selection.Count > 1 && !queuing;
+            ZObject routeUnit = null;
+            if (!showingPreview && showMoveRoute)
+            {
+                if (selection.Count == 1) routeUnit = selection[0];
+                else if (groupRoute) routeUnit = input.MoveRouteAnchor ?? ZPathing.RepresentativeMoveUnit(selection, g.player);
+            }
+            foreach (var o in selection)
             {
                 if (o.Destroyed || o.KillAt >= 0) continue;                                                   // KC4b: got into a vehicle / gun / troop carrier / fort (or leaving the game): no ring left on the map
                 float r = (o.Kind == ZKind.Robot ? 0.95f * OzHeroSquadView.Tall(o) : 1.9f) * OzRingClock.Pulse;   // subtle pulse (K403: on the rings' own frame clock, View/OzRingClock.cs: smooth in a fixed-step recording too); KC4b: a hero's ring grows with him
@@ -152,12 +164,14 @@ namespace OpenZ
                     Leg(g, pa, paDeck, pb, pbDeck, 0.7f, 1.6f, 0.1f, 0.14f, markerMat);
                     Draw(ring, pa + Vector3.up * 0.1f, 0.8f, markerMat); Draw(ring, pb + Vector3.up * 0.1f, 0.8f, markerMat);
                 }
-                if (!showPath) continue;
+                bool activeMoveRoute = o == routeUnit && o.HasActiveMoveRoute;
+                if (!queuing && (showingPreview || (groupRoute && o != routeUnit))) continue;
+                if (!showPath && !activeMoveRoute) continue;
                 if (o.IsShuttle && ShuttleRoute(g, o, queuing)) continue;                                   // K387: in the air (or taking off, or a Shift queue) a shuttle's route runs from the ship in the sky down to its goal (SelectionOverlay.ShuttleRoute.cs)
                 // waypoint path: current target, remaining path points, then the queued waypoints
                 var prev = g.CenterWorld(o); bool prevDeck = OnDeck(prev), d;
                 var pts = legPts; pts.Clear(); legDeck.Clear();
-                if (o.IsMoving) { pts.Add(Px(g, o.CurrentTarget.x, o.CurrentTarget.y, out d)); legDeck.Add(d); }
+                if (o.IsMoving || activeMoveRoute) { pts.Add(Px(g, o.CurrentTarget.x, o.CurrentTarget.y, out d)); legDeck.Add(d); }
                 if (o.PathPoints != null) foreach (var p in o.PathPoints) { pts.Add(Px(g, p.x, p.y, out d)); legDeck.Add(d); }
                 for (int i = 1; i < o.Waypoints.Count; i++) { pts.Add(Px(g, o.Waypoints[i].x, o.Waypoints[i].y, out d)); legDeck.Add(d); }
                 for (int i = 0; i < pts.Count; i++)
@@ -189,5 +203,47 @@ namespace OpenZ
 
         static void Draw(Mesh m, Vector3 pos, float scale, Material mat) =>
             Graphics.DrawMesh(m, Matrix4x4.TRS(pos, Quaternion.identity, Vector3.one * scale), mat, 0);
+        ZPathing.MovePreview drawnPreview;
+        readonly List<Vector3> previewDots = new List<Vector3>(96);
+        readonly List<Vector3> previewGroundSamples = new List<Vector3>(96);
+
+        void DrawMovePreview(ZGame game, ZPathing.MovePreview preview)
+        {
+            if (drawnPreview != preview)
+            {
+                drawnPreview = preview;
+                previewDots.Clear();
+                previewGroundSamples.Clear();
+                int x = preview.X, y = preview.Y;
+                float length = 0;
+                foreach (var point in preview.Points)
+                {
+                    length += Vector2.Distance(new Vector2(x, y), new Vector2(point.x, point.y));
+                    x = point.x; y = point.y;
+                }
+                float step = Mathf.Max(12f, length / 95f), toDot = step * .5f;
+                x = preview.X; y = preview.Y;
+                foreach (var point in preview.Points)
+                {
+                    var a = ZGame.PxToWorld(x, y);
+                    var b = ZGame.PxToWorld(point.x, point.y);
+                    float leg = Vector2.Distance(new Vector2(x, y), new Vector2(point.x, point.y));
+                    for (; toDot < leg; toDot += step)
+                        previewGroundSamples.Add(Vector3.Lerp(a, b, toDot / leg));
+                    toDot -= leg;
+                    x = point.x; y = point.y;
+                }
+                previewGroundSamples.Add(ZGame.PxToWorld(x, y));
+            }
+
+            int limit = Mathf.Min(previewGroundSamples.Count, previewDots.Count + 12);
+            for (int i = previewDots.Count; i < limit; i++)
+            {
+                var p = previewGroundSamples[i];
+                previewDots.Add(Seat(game, p, .12f, OnDeck(p)));
+            }
+            foreach (var p in previewDots) Draw(dot, p, .15f, markerMat);
+        }
+
     }
 }

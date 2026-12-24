@@ -39,6 +39,8 @@ namespace OpenZ
             ["EDGE SCROLL"] = "EDGE SCROLL|The map scrolls when the mouse touches the edge of the screen. WASD, the arrow keys and the minimap always scroll.|",
             ["HEALTH BARS ON EVERY DAMAGED UNIT"] = "HEALTH BARS ON EVERY DAMAGED UNIT|On: every damaged unit shows its health bar. Off: only selected and hovered units show it.|",
             ["CAMERA SHAKE ON EXPLOSIONS"] = "CAMERA SHAKE ON EXPLOSIONS|The camera shakes on big explosions and heavy hits.|",
+            [MoveRoutePreviewLabel] = "MOVE ROUTE PREVIEW|Show a dotted route to the ground under your cursor before you give a move order.|",
+            [SharedGroupRoutesLabel] = "SHARED GROUP ROUTES|Nearby units share the main approach to an open ground destination when they can reach it.|",
             [CalmLabel] = "CALM MODE|For comfort: no blinking alerts or flashes, no camera shake, softer lightning and instant menu animations.|",
             ["UI SCALE"] = "UI SCALE|Size of the whole interface. Left arrow: smaller. Right arrow: bigger.|",
             ["HUD SCALE"] = "HUD SCALE|Size of the in-game interface. Left arrow: smaller. Right arrow: bigger.|",
@@ -68,6 +70,22 @@ namespace OpenZ
         };
 
         // ---- options tabs: one table for both menus (the main menu's OPTIONS modal, the pause menu's OPTIONS panel)
+        internal const string MoveRoutePreviewLabel = "MOVE ROUTE PREVIEW";
+        internal const string SharedGroupRoutesLabel = "SHARED GROUP ROUTES";
+        const string MoveRoutePreviewPref = "oz_move_route_preview";
+        const string SharedGroupRoutesPref = "oz_shared_group_routes";
+        static int routePreview = -1, sharedGroupRoutes = -1;
+        internal static bool MoveRoutePreview
+        {
+            get => (routePreview < 0 ? routePreview = UnityEngine.PlayerPrefs.GetInt(MoveRoutePreviewPref, 1) : routePreview) != 0;
+            set => UnityEngine.PlayerPrefs.SetInt(MoveRoutePreviewPref, routePreview = value ? 1 : 0);
+        }
+        internal static bool SharedGroupRoutes
+        {
+            get => (sharedGroupRoutes < 0 ? sharedGroupRoutes = UnityEngine.PlayerPrefs.GetInt(SharedGroupRoutesPref, 1) : sharedGroupRoutes) != 0;
+            set => UnityEngine.PlayerPrefs.SetInt(SharedGroupRoutesPref, sharedGroupRoutes = value ? 1 : 0);
+        }
+
         public const int TabMain = 0, TabGame = 1, TabGraphics = 2, TabAdvanced = 3;
         public static readonly string[] TabNames = { "MAIN", "GAME", "GRAPHICS", "ADVANCED" };
         /// <summary>Row label -> tab; the order here is the order of the rows on their tab.</summary>
@@ -75,7 +93,7 @@ namespace OpenZ
         {
             ("MUSIC · SOUNDTRACK", TabMain), ("ANNOUNCER CHATTER", TabMain), (RobotChatterLabel, TabMain), (OzSettings.FullLabel, TabMain), (OzSettings.ResLabel, TabMain), ("HUD SCALE", TabMain), ("UI SCALE", TabMain),
             ("EDGE SCROLL", TabGame), (OzFreeCam.Label, TabGame), ("HEALTH BARS ON EVERY DAMAGED UNIT", TabGame), (MinimalLabel, TabGame), (OzHudLayout.Label, TabGame), ("YOUR TEAM COLOUR · VISUAL ONLY", TabGame),
-            ("CAMERA SHAKE ON EXPLOSIONS", TabGame), (CalmLabel, TabGame), ("HIT FLASH ON DAMAGED UNITS", TabGame), (OzOverlapOption.Label, TabGame),
+            ("CAMERA SHAKE ON EXPLOSIONS", TabGame), (CalmLabel, TabGame), ("HIT FLASH ON DAMAGED UNITS", TabGame), (OzOverlapOption.Label, TabGame), (MoveRoutePreviewLabel, TabGame), (SharedGroupRoutesLabel, TabGame),
             (OzQuality.Label, TabGraphics), (OzFpsCap.Label, TabGraphics), (NightShadows.Label, TabGraphics), (OzNightRain.Label, TabGraphics),
             ("MOTION BLUR · FAST DEBRIS AND SHELLS", TabGraphics), (OzQuality.FpsLabel, TabGraphics),
             (OzStrikeGroups.Label, TabAdvanced), (OzTouch.Label, TabAdvanced), (OzTrackpadScroll.Label, TabAdvanced), (PathV3Label, TabAdvanced), (OzOvertake.Label, TabAdvanced), (CraterField.Label, TabAdvanced), (MechWalk.Label, TabAdvanced), ("PLAY INTRO · ON GAME START", TabAdvanced),

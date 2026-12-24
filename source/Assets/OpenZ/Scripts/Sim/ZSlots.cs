@@ -20,6 +20,7 @@ namespace OpenZ.Sim
         /// <summary>ZWorld.SendWaypoints hook (player and bot orders).</summary>
         public void OnOrder(ZObject o)
         {
+            o.PS.groupTravel = null;
             GroupOrderReset(o);                                                            // DV44: a new order: the old group's rules no longer apply (ZCommit.Settle.cs)
             PassReset(o);                                                                  // DV105: nor the last order's passing state (ZOvertake.cs)
             if (!Enabled || o.Waypoints.Count != 1 || !o.CanMove) return;
@@ -49,7 +50,12 @@ namespace OpenZ.Sim
                     if (Separable(oj) && oj.Waypoints.Count == 1 && oj.Waypoints[0].mode == WpMode.Move && oj.Waypoints[0].x == px && oj.Waypoints[0].y == py)
                         group.Add(oj);
                 }
-                if (group.Count >= 2) { SpreadGroup(group, px, py); ContactOrder(group, px, py); }   // DV105: a group order with an enemy near the clicked point: today's rules for all of it (ZOvertake.cs)
+                if (group.Count >= 2)
+                {
+                    SpreadGroup(group, px, py);
+                    ContactOrder(group, px, py);
+                    AssignGroupTravel(group, px, py);
+                }
             }
             pendingOrders.Clear();
         }

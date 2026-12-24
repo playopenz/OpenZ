@@ -1,0 +1,48 @@
+diff --git a/Assets/OpenZ/Scripts/Sim/ZWorld.PlayerReports16.cs b/Assets/OpenZ/Scripts/Sim/ZWorld.PlayerReports16.cs
+--- a/Assets/OpenZ/Scripts/Sim/ZWorld.PlayerReports16.cs
++++ b/Assets/OpenZ/Scripts/Sim/ZWorld.PlayerReports16.cs
+@@ -56,7 +56,8 @@
+         /// the same order, the same refusals, the same empty neutral vehicle, the same 30 s lock, the same getting-out hold). Only while DV171's
+         /// own switch VehicleExitDeviation is on too (on in the game, off in 'Zod exact' and in headless checks). Off = the crane's EXIT is
+         /// refused as in 1.5 (CanEjectDrivers: only the APC and ejectable guns).</summary>
+-        public static bool CraneExitDeviation = true;
++        public static bool CraneExitDeviation = true;
++        public static bool JeepExitDeviation = true;
+
+         /// <summary>Cure 4: the crane driver's getting-out hold (DV132, ticks at 100 Hz): the view's cab-door exit (View/BoardingView.cs:
+         /// doorExit 0.8 s: the hop out of the cab door, then the walk to his spot) + 0.2 s for the walk round the cab to a spot on the far
+@@ -72,9 +73,9 @@
+         /// <summary>Cure 4: a crane whose driver EXIT DRIVER may let out (both switches on). A pure read.</summary>
+         public bool IsCraneExit => ZWorld.CraneExitDeviation && ZWorld.VehicleExitDeviation && Kind == ZKind.Vehicle && Type == "crane";
+
+-        /// <summary>DV171 + cure 4: the vehicles EXIT DRIVER is for: the hatch vehicles (light, medium, heavy tank, mech, Mammoth, Bizon) and,
+-        /// with cure 4 on, the crane. Switch off = IsHatchVehicle exactly. The jeep and the missile launcher stay out (the owner's 1.4 order).</summary>
+-        public bool IsDriverExitVehicle => IsHatchVehicle || IsCraneExit;
++        /// <summary>Jeep drivers leave through the seat, independently of the crane and roof hatches.</summary>
++        public bool IsDriverExitVehicle => IsHatchVehicle || IsCraneExit ||
++            (ZWorld.VehicleExitDeviation && ZWorld.JeepExitDeviation && Kind == ZKind.Vehicle && Type == "jeep");
+
+         /// <summary>Cure 4: a crane that must keep its driver now: its repair job has begun (its crane order past the drive to the entrance:
+         /// a new order waits for the job's end, CanOverwriteWP; DV141 keeps the driver inside then too, so no crane is ever emptied in the
+diff --git a/Assets/OpenZ/Scripts/Sim/ZObject.VehicleExit.cs b/Assets/OpenZ/Scripts/Sim/ZObject.VehicleExit.cs
+--- a/Assets/OpenZ/Scripts/Sim/ZObject.VehicleExit.cs
++++ b/Assets/OpenZ/Scripts/Sim/ZObject.VehicleExit.cs
+@@ -61,7 +61,7 @@
+         {
+             sx = sy = -1; why = null;
+             if (!ZWorld.VehicleExitDeviation) { why = "off in 'Zod exact'"; return false; }
+-            if (!IsDriverExitVehicle) { why = "only a tank or the mech"; return false; }                       // 1.6 kit player16_reports cure 4: + the crane (ZWorld.CraneExitDeviation, Sim/ZWorld.PlayerReports16.cs); off = IsHatchVehicle
++            if (!IsDriverExitVehicle) { why = "driver exit unavailable for this vehicle"; return false; }
+             if (World == null || Destroyed || KillAt >= 0) { why = "destroyed"; return false; }
+             if (RamDoomed) { why = "destroyed"; return false; }                                           // 1.5 DV182: rammed by a Mammoth: no way out (Sim/ZObject.MammothRam.cs)
+             if (Owner == Team.Neutral || Drivers.Count == 0) { why = "nobody inside"; return false; }
+@@ -84,7 +84,8 @@
+         /// medium 520, heavy 670, mech 840. Fixed per type: integer ticks, deterministic, no view input. The view lands its figure on this tick
+         /// (it moves and turns the landing until the arc clears the hull; none clears: a longer flight, LATE); the Play check measures the touch (H5). A
+         /// change of these numbers is a kit change (vehicle_exit_jump kit/edits.py HOLDS). 0 = not a hatch vehicle.</summary>
+-        public static int DriverOutHoldTicks(string type) => type == "light" ? 145 : type == ZMTank.Type ? 142 : type == "heavy" ? 136 : type == ZMTank.Mech ? 146 : type == ZBigTanks.Mammoth ? ZBigTanks.MammothExitHoldTicks : type == ZBigTanks.Bizon ? ZBigTanks.BizonExitHoldTicks : type == "crane" && ZWorld.CraneExitDeviation ? ZWorld.CraneExitHoldTicks : 0;   // 1.5 DV180 / DV181; 1.6 cure 4: the crane's cab-door exit (Sim/ZWorld.PlayerReports16.cs)
++        // Match BoardingView.seatExit (0.7 seconds at 100 ticks per second).
++        public static int DriverOutHoldTicks(string type) => type == "jeep" && ZWorld.JeepExitDeviation ? 70 : type == "light" ? 145 : type == ZMTank.Type ? 142 : type == "heavy" ? 136 : type == ZMTank.Mech ? 146 : type == ZBigTanks.Mammoth ? ZBigTanks.MammothExitHoldTicks : type == ZBigTanks.Bizon ? ZBigTanks.BizonExitHoldTicks : type == "crane" && ZWorld.CraneExitDeviation ? ZWorld.CraneExitHoldTicks : 0;   // 1.5 DV180 / DV181; 1.6 cure 4: the crane's cab-door exit (Sim/ZWorld.PlayerReports16.cs)
+
+         /// <summary>DV171 (fix round 2): the vehicle this robot climbed out of and the DV132 out moment it got then (-1: none). The hold ends early
+         /// only for that hold (an APC's or the shuttle's later hold has another out moment).</summary>

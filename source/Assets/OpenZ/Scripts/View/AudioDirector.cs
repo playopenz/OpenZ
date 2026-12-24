@@ -906,7 +906,7 @@ namespace OpenZ
             if (slash > 0 && busDb.TryGetValue(bus, out var sdb)) db += sdb;
             switch (top)
             {
-                case "Music": db += MusicDuckDb(); break;   /* music_v3: the deepest of the shared duck and Zod's subtle eased duck (menu A / B, stings) */
+                case "Music": db += MusicDuckDb() - (OzLoadingMusic.ReplacingSoundtrack ? 80f : 0f); break;   /* music_v3: the deepest of the shared duck and Zod's subtle eased duck (menu A / B, stings) */
                 case "Ambience": db += duckAmb; break;
                 case "Voice": if (bus == "Voice/Robots") db += duckRobots; break;
             }

@@ -346,6 +346,7 @@ namespace OpenZ
             AddToggle(p, toggles.Count, OzShuttleOption.Label, () => OzShuttleOption.On, v => OzShuttleOption.On = v);   // DV118 the level 16 shuttle: oz_shuttle, default ON, read at the next level start (OzShuttleOption.cs)
             AddCycle(p, toggles.Count, OzShuttleOrdersOption.Label, () => OzShuttleOrdersOption.Name, OzShuttleOrdersOption.Step);   // K256g SHUTTLE ORDERS: LANDABLE SPOTS ONLY (default) / ANYWHERE, oz_shuttle_orders, live (OzShuttleOrdersOption.cs); ADVANCED, under SHUTTLE
             toggles[toggles.Count - 1].value.At(OptW - 2 * OzLayout.OptX - 16, OzLayout.OptToggleH * 0.5f, OzH.R, true, OzSettings.ResValueW);   // its longest value is wider than the 170 u of a cycle row
+            AddToggle(p, toggles.Count, OzLoadingMusic.Label, () => OzLoadingMusic.Enabled, v => OzLoadingMusic.Enabled = v);
             ExeOptions(p);                                                                                   // menu_exe_v1: MUSIC + FULLSCREEN rows, the centred modal
             foreach (var b in new[] { optEasy, optMedium, optNormal }) if (b != null) optTips[b.Rt] = OzSettingTips.Difficulty;
             BuildOptTip();
@@ -1290,6 +1291,7 @@ namespace OpenZ
             view = View.Loading; loadLevel = focusCard; viewAt = OzMotion.Now;
             if (hotOver?.btn != null) { hotOver.btn.Hovered = false; hotOver.btn.Refresh(); }
             BuildLoading(d);
+            OzLoadingMusic.Begin();
             for (int i = 0; i < previews.Length; i++) if (i != focusCard) previews[i].Pause();
             loadStartAt = OzMotion.Now; loadShown = 0f;
             loadOp = SceneManager.LoadSceneAsync(d.Scene, LoadSceneMode.Single);
@@ -1446,7 +1448,7 @@ namespace OpenZ
             sfxSrc.PlayOneShot(clip, vol * OzAudio.EffectsLin(PlayerPrefs.GetFloat("oz_vol_effects", 1f)));
         }
 
-        float MusicFallbackVolume => 0.35f * PlayerPrefs.GetFloat("oz_vol_music", 1f);
+        float MusicFallbackVolume => (OzLoadingMusic.ReplacingSoundtrack ? 0f : 0.35f) * PlayerPrefs.GetFloat("oz_vol_music", 1f);
 
         /// <summary>Menu music without the audio director: the M1 menu track from Resources when it is there.</summary>
         void StartMusicFallback()

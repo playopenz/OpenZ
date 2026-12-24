@@ -89,14 +89,15 @@ namespace OpenZ
                 var r = rends[ri];
                 if (!r.enabled || !r.gameObject.activeInHierarchy || r is ParticleSystemRenderer || r is TrailRenderer || r is LineRenderer) continue;
                 if (r.sharedMaterial && r.sharedMaterial.renderQueue >= 2450) continue;                       // glows, rings, decals stay behind
-                Mesh m = null; bool skinned = false;
-                if (r is SkinnedMeshRenderer sm) { m = TakeMesh("squash_" + sm.name); sm.BakeMesh(m, true); sr.baked.Add(m); skinned = true; }
+                Mesh m = null;
+                if (r is SkinnedMeshRenderer sm) { m = TakeMesh("squash_" + sm.name); sm.BakeMesh(m, true); sr.baked.Add(m); }
                 else if (r is MeshRenderer && r.TryGetComponent<MeshFilter>(out var mf) && mf.sharedMesh) m = mf.sharedMesh;
                 if (!m) continue;
                 var c = new GameObject(r.name); c.layer = r.gameObject.layer;
                 c.transform.SetParent(go.transform, false);
                 c.transform.SetPositionAndRotation(r.transform.position, r.transform.rotation);
-                c.transform.localScale = skinned ? Vector3.one : r.transform.lossyScale;
+                // BakeMesh(true) leaves vertices in renderer space. Keep the rig scale before flattening the parent.
+                c.transform.localScale = r.transform.lossyScale;
                 c.AddComponent<MeshFilter>().sharedMesh = m;
                 var nr = c.AddComponent<MeshRenderer>();
                 nr.sharedMaterials = r.sharedMaterials; nr.shadowCastingMode = r.shadowCastingMode; nr.receiveShadows = r.receiveShadows;

@@ -445,7 +445,7 @@ and sharing, keys and tips for balance testing.
 Download all five `OpenZ_1.7.1_win64_part…_of_5.zip` archives from the [1.7.1 release](https://github.com/playopenz/OpenZ/releases/tag/v1.7.1). Extract each one to the same destination. Open the resulting `OpenZ_1.7.1_win64` folder, run `OpenZ Launcher.exe` and choose **PLAY**. Allow 30 GB free for the downloads and installation together.
 
 **Linux and macOS**  
-On Linux 1.7, close the game and run `./OpenZ-Launcher --update` from the existing game folder. For a fresh install or an upgrade from 1.6, download all parts for [Linux 1.7.1](https://github.com/playopenz/OpenZ/releases/tag/v1.7.1) or [Mac 1.7](https://github.com/playopenz/OpenZ/releases/tag/v1.7) to an empty folder. Keep your old folder until you have checked your saved games and settings.
+On Linux 1.7, close the game and run `./OpenZ-Launcher --update` from the existing game folder. For a fresh install, download the parts for your platform from [OpenZ 1.7.1](https://github.com/playopenz/OpenZ/releases/tag/v1.7.1). Keep your old folder until you have checked your saved games and settings.
 
 **Linux x86-64, IL2CPP Release (experimental).** Use hardware graphics acceleration. With software rendering, the intro can stutter or skip on first launch. Open a terminal in the folder with all three Linux parts and run
 
@@ -455,18 +455,31 @@ cd OpenZ_1.7.1_linux
 ./OpenZ-Launcher
 ```
 
-**Mac, experimental Mono build for Apple silicon and Intel.** This package has not been tested on Mac hardware or notarized by Apple. macOS may block it. From the folder containing all Mac parts, run
+**Mac 1.7.1 for Apple silicon and Intel (experimental Mono build)**
+
+Install this update manually. The 1.7 Mac launcher cannot install it. Keep your old game folder. This build has not been tested on Mac hardware or notarized by Apple. If macOS blocks it, leave your security settings in place.
+
+Download all six `OpenZ_1.7.1_manual_mac` parts, [MAC_SHA256.txt](https://github.com/playopenz/OpenZ/releases/download/v1.7.1/MAC_SHA256.txt) and [MAC_SHA256.txt.sig](https://github.com/playopenz/OpenZ/releases/download/v1.7.1/MAC_SHA256.txt.sig) into a new folder. Allow 30 GiB of free space. Open Terminal in that folder and run
 
 ```sh
-cat OpenZ_1.7_mac_part?_of_?.tar.xz | tar -xJf -
-open "OpenZ_1.7_mac/Launch OpenZ.command"
+shasum -a 256 -c MAC_SHA256.txt
 ```
 
+Only continue if all six files show `OK`.
+
+```sh
+cat OpenZ_1.7.1_manual_mac_part[1-6]_of_6.tar.xz | tar -xJf -
+cd OpenZ_1.7.1_mac
+./OpenZ-Launcher --verify && ./OpenZ-Launcher --play
+```
+
+For later launches, double-click `Launch OpenZ.command` in Finder and press **P**.
+
 **Check your download**  
-The launcher verifies the signed file list when updating. For a manual download, compare the SHA-256 of every part with the list for [Windows and Linux 1.7.1](https://github.com/playopenz/OpenZ/releases/download/v1.7.1/RELEASE_SHA256.txt) or [Mac 1.7](https://github.com/playopenz/OpenZ/releases/download/v1.7/RELEASE_SHA256.txt) before unpacking it.
+The launcher verifies the signed file list when updating. For a manual download, compare the SHA-256 of every part with the list for [Windows and Linux 1.7.1](https://github.com/playopenz/OpenZ/releases/download/v1.7.1/RELEASE_SHA256.txt) or [Mac 1.7.1](https://github.com/playopenz/OpenZ/releases/download/v1.7.1/MAC_SHA256.txt) before unpacking it.
 
 **Building from source**  
-Extract all eight `OpenZ_1.7_source_partN.zip` files to the same empty destination. For Windows or Linux 1.7.1, apply the matching [platform patch](https://github.com/playopenz/OpenZ/releases/tag/v1.7.1) to a fresh copy of the 1.7 project. Read the README in `OpenZ_1.7_source` before opening the Unity project. GitHub’s automatic source archives contain earlier code and omit the game media.
+Download all eight [1.7 source archives](https://github.com/playopenz/OpenZ/releases/tag/v1.7) and extract them to the same empty destination. To build 1.7.1, apply only the [patch for your platform](https://github.com/playopenz/OpenZ/releases/tag/v1.7.1) to a fresh copy of the 1.7 project. Read the README in `OpenZ_1.7_source` before opening the Unity project. GitHub’s automatic source archives contain earlier code and omit the game media.
 
 
 **New to Z?** Read [how to play and all the controls](docs/CONTROLS.md), or open CONTROLS in the game's main menu.

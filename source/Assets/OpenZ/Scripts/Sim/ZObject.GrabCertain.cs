@@ -123,6 +123,8 @@ namespace OpenZ.Sim
                     best = o; bd = d; bestEnter = true;
                 }
             if (best == null) return false;
+            if (!ZWorld.SquadSplitDeviation && IsRobot && !bestEnter && Minions.Count > 0)
+                SquadErrand = best;
             if (bestEnter)
                 for (int i = 0; i < Waypoints.Count; i++)                                        // the mark goes with the order (every leg of it): a new leader of this squad does not start again
                     if (Waypoints[i].playerGiven) { var q = Waypoints[i]; q.grabDone = true; Waypoints[i] = q; }

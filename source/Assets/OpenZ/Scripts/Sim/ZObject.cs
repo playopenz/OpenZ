@@ -803,8 +803,8 @@ namespace OpenZ.Sim
                 if (walking) NoteWalkShot(!miss);
                 if (miss) { World.Emit(ZEventType.Hitscan, this, t, t.CenterX, t.CenterY, 0, 0, false); return; }   // miss (veterancy_v1 DV12: HitChance = Zod's damage_chance, veterans x1.10)
                 bool snipe = CanSnipe && t.CanBeSniped() && World.Rng.Roll() <= SnipeChanceAt(t) && !World.SnipeHeld(t);   // combat_nb_v1 DV27: x2 from behind (Zod: SnipeChance); DV82: never on a bridge or in a door lane (the roll is drawn all the same, the hit goes to the hull; ZWorld.SnipeSafe.cs)
-                if (snipe) { t.DamageDriverHealth(World.DriverHitDamage(this, t)); UpdatedAttackObjectDriverHealth = true; }   // DC2: Zod = Damage
-                else { t.DamageHealth(HeadshotHit(t, DirectHitDamage(t))); t.LastEnemyHit = time; UpdatedAttackObjectHealth = true; }   // DV78 rifle pair (ZObject.RiflePair.cs), else combat_nb_v1: DV29 chip (off: Zod's Damage), NB31; DV116: a sniper's headshot on a robot (ZObject.Headshot.cs)
+                if (snipe) { t.DamageDriverHealth(World.DriverHitDamage(this, t)); this.World.AdaptiveMusic?.Contact(this.World, this, this.Id, this.Owner, t, true); UpdatedAttackObjectDriverHealth = true; }   // DC2: Zod = Damage
+                else { t.DamageHealth(HeadshotHit(t, DirectHitDamage(t))); this.World.AdaptiveMusic?.Contact(this.World, this, this.Id, this.Owner, t, true); t.LastEnemyHit = time; UpdatedAttackObjectHealth = true; }   // DV78 rifle pair (ZObject.RiflePair.cs), else combat_nb_v1: DV29 chip (off: Zod's Damage), NB31; DV116: a sniper's headshot on a robot (ZObject.Headshot.cs)
                 if (IsRobot && Type == "pyro") t.LastFireHit = time;
                 World.Emit(ZEventType.Hitscan, this, t, t.CenterX, t.CenterY, 0, 0, true, snipe);
             }

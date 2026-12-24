@@ -46,8 +46,9 @@ namespace OpenZ
                 var rows = toggles.FindAll(t => t.tab == tab);
                 rows.Sort((r1, r2) => { int o = OzSettingTips.TabOrder(r1.label).CompareTo(OzSettingTips.TabOrder(r2.label)); return o != 0 ? o : toggles.IndexOf(r1).CompareTo(toggles.IndexOf(r2)); });
                 float top = tab == OzSettingTips.TabMain ? OzLayout.OptToggleY0 + OzLayout.OptTabShift : OzLayout.OptTabRowY0;
-                for (int k = 0; k < rows.Count; k++) rows[k].row.Rt.Place(new OzRect(x, top + OzLayout.OptToggleStep * k, w, OzLayout.OptToggleH));
-                tallest = Mathf.Max(tallest, top + OzLayout.OptToggleStep * rows.Count + 22f);
+                float rowStep = tab == OzSettingTips.TabMain && rows.Count > 7 ? 48f : OzLayout.OptToggleStep;
+                for (int k = 0; k < rows.Count; k++) rows[k].row.Rt.Place(new OzRect(x, top + rowStep * k, w, OzLayout.OptToggleH));
+                tallest = Mathf.Max(tallest, top + rowStep * rows.Count + 22f);
             }
             ShowOptTab(Mathf.Clamp(optTab, 0, n - 1));                                                       // a rebuild (resolution change) keeps the open tab
             return tallest;

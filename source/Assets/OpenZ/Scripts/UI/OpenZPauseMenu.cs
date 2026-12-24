@@ -119,6 +119,7 @@ namespace OpenZ
             AddSlider(mp, 0, 1, "EFFECTS · BATTLE", "oz_vol_effects", "SFX", v => OzAudio.Set("SFX", v), OzSettingTips.Effects);
             AddSlider(mp, 1, 0, "ANNOUNCER", "oz_vol_voice", "Announcer", v => OzAudio.Set("Announcer", v), OzSettingTips.Announcer);
             AddSlider(mp, 1, 1, "ROBOT VOICES", "oz_vol_robots", "Robots", v => OzAudio.Set("Robots", v), OzSettingTips.Robots);
+            AddToggle(p, toggles.Count, "ADAPTIVE MUSIC", () => AudioDirector.AdaptiveMusicEnabled, v => AudioDirector.AdaptiveMusicEnabled = v);
             AddToggle(p, 0, "EDGE SCROLL", () => PlayerPrefs.GetInt("oz_edge_scroll", 1) == 1, v => { PlayerPrefs.SetInt("oz_edge_scroll", v ? 1 : 0); ApplyEdgeScroll(); });
             AddToggle(p, 1, "HEALTH BARS ON EVERY DAMAGED UNIT", () => OpenZUnitOverlay.AlwaysBars, v => OpenZUnitOverlay.AlwaysBars = v);
             AddToggle(p, 2, "CAMERA SHAKE ON EXPLOSIONS", () => PlayerPrefs.GetInt("oz_shake", 1) == 1, v => PlayerPrefs.SetInt("oz_shake", v ? 1 : 0));
@@ -254,7 +255,8 @@ namespace OpenZ
                 var rows = toggles.FindAll(t => t.tab == tab);
                 rows.Sort((r1, r2) => { int o = OzSettingTips.TabOrder(r1.label).CompareTo(OzSettingTips.TabOrder(r2.label)); return o != 0 ? o : toggles.IndexOf(r1).CompareTo(toggles.IndexOf(r2)); });
                 float top = tab == OzSettingTips.TabMain ? OzLayout.OptToggleY0 + OzLayout.OptTabShift : OzLayout.OptTabRowY0;
-                for (int k = 0; k < rows.Count; k++) rows[k].row.Rt.Place(new OzRect(x, top + OzLayout.OptToggleStep * k, w, OzLayout.OptToggleH));
+                float rowStep = tab == OzSettingTips.TabMain && rows.Count > 7 ? 48f : OzLayout.OptToggleStep;
+                for (int k = 0; k < rows.Count; k++) rows[k].row.Rt.Place(new OzRect(x, top + rowStep * k, w, OzLayout.OptToggleH));
             }
             ShowOptTab(Mathf.Clamp(optTab, 0, n - 1));
         }

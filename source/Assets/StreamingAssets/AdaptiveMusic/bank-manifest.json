@@ -1,0 +1,376 @@
+{
+  "sampleRate": 48000,
+  "frames": 5760000,
+  "channels": 2,
+  "bits": 24,
+  "gateFrames": 180000,
+  "biomes": {
+    "Arctic": [
+      {
+        "file": "01-Mobilization.wav",
+        "sha256": "9dbfe8f2e6b4442751ef47369a3a6f670a20f18f45931833fd845693c4c68093",
+        "level": 0,
+        "frames": 5760000,
+        "build": 206,
+        "updated": "22/12/26 01:14"
+      },
+      {
+        "file": "02-Tension.wav",
+        "sha256": "2d97e514e0ddd96bfff6f39bf8d1f5efc9ab39c579aac845c50f48111cd4aff6",
+        "level": 1,
+        "frames": 5760000,
+        "build": 202,
+        "updated": "21/12/26 23:45"
+      },
+      {
+        "file": "03-Skirmish.wav",
+        "sha256": "75c03934f3f1748b7728f2197b9da8c981699804a4cf49419d9a4837da66cdb0",
+        "level": 2,
+        "frames": 5760000,
+        "build": 202,
+        "updated": "21/12/26 23:45"
+      },
+      {
+        "file": "04-Combat.wav",
+        "sha256": "7f93a96bdbf47296b3f2441aaebe133374bbc82050563acf909be8a4f9c69a6b",
+        "level": 3,
+        "frames": 5760000,
+        "build": 204,
+        "updated": "22/12/26 00:01"
+      },
+      {
+        "file": "05-Battle.wav",
+        "sha256": "31185e295f9a6ff9668ba1437a1675e01960333f2cead89f4f585b8c88cb32ff",
+        "level": 4,
+        "frames": 5760000,
+        "build": 206,
+        "updated": "22/12/26 00:57"
+      },
+      {
+        "file": "06-Total-War.wav",
+        "sha256": "820872d8b5683e53ab498c9b74820ded0ebe74be5a69f5e09c1cf3a0aaa07c48",
+        "level": 5,
+        "frames": 5760000,
+        "build": 205,
+        "updated": "22/12/26 00:06"
+      },
+      {
+        "file": "07-Fort-Attack.wav",
+        "sha256": "ee665fc669c9ee2162b632a49c86de625aabf4ea7b09d4039a513c08fffd39ca",
+        "level": 6,
+        "frames": 5760000,
+        "build": 207,
+        "updated": "22/12/26 01:12"
+      },
+      {
+        "file": "08-Fort-Defense.wav",
+        "sha256": "2822226a4c8b599d2f7388ab48e7ac91c71a6384bd1df007bcc33e876abdf7f3",
+        "level": 7,
+        "frames": 5760000,
+        "build": 207,
+        "updated": "22/12/26 01:12"
+      }
+    ],
+    "City": [
+      {
+        "file": "01-Mobilization.wav",
+        "sha256": "66d1a8ac602af7eb0cf02600111d0295562d311facedd1387dd424d6d739833c",
+        "level": 0,
+        "frames": 5760000,
+        "build": 202,
+        "updated": "22/12/26 00:39"
+      },
+      {
+        "file": "02-Tension.wav",
+        "sha256": "d88bbfbb6b1005fb750d38cdd14daee263b85e0c9f0b373e5ea62988d0bc1f28",
+        "level": 1,
+        "frames": 5760000,
+        "build": 202,
+        "updated": "22/12/26 00:44"
+      },
+      {
+        "file": "03-Skirmish.wav",
+        "sha256": "3f3f1a07b232208d1c36a9e7f4b131bf1f76e346421705678656a6f2b46ba4c7",
+        "level": 2,
+        "frames": 5760000,
+        "build": 202,
+        "updated": "22/12/26 00:44"
+      },
+      {
+        "file": "04-Combat.wav",
+        "sha256": "c0b0427449e9bb67cb466dd0543f8e2d809dbcd71ca042a36cbb77b1c0fd352a",
+        "level": 3,
+        "frames": 5760000,
+        "build": 201,
+        "updated": "21/12/26 23:38"
+      },
+      {
+        "file": "05-Battle.wav",
+        "sha256": "e6abf2de194da9c9512789e9f4eb4769fb9bd3d9d62eb9b99cd1bbab9011a5f8",
+        "level": 4,
+        "frames": 5760000,
+        "build": 201,
+        "updated": "21/12/26 23:38"
+      },
+      {
+        "file": "06-Total-War.wav",
+        "sha256": "b86c40ea1e7a20c3438013e70729b191313e154ab656a8e359a377731324918c",
+        "level": 5,
+        "frames": 5760000,
+        "build": 201,
+        "updated": "21/12/26 23:38"
+      },
+      {
+        "file": "07-Fort-Attack.wav",
+        "sha256": "73ab4707ad464afc4ad1e2e16185e4eaf85f54cb626368ecb665e3f2dd0f2600",
+        "level": 6,
+        "frames": 5760000,
+        "build": 201,
+        "updated": "21/12/26 23:39"
+      },
+      {
+        "file": "08-Fort-Defense.wav",
+        "sha256": "f8d9fd4c15ab0255e88c636c26ae7131572b2910b2338b12cd2311820dd99ebe",
+        "level": 7,
+        "frames": 5760000,
+        "build": 201,
+        "updated": "21/12/26 23:39"
+      }
+    ],
+    "Desert": [
+      {
+        "file": "01-Mobilization.wav",
+        "sha256": "4ef6f4ac3d8c00f794d27e03d0129e60caa801b994cfce913bff07e337fda42e",
+        "level": 0,
+        "frames": 8640000,
+        "build": 201,
+        "updated": "21/12/26 23:31"
+      },
+      {
+        "file": "02-Tension.wav",
+        "sha256": "5fb101d60ffe77b07b0154f2cba382ca2ec0799401cf06b58881217ebdb95798",
+        "level": 1,
+        "frames": 8640000,
+        "build": 201,
+        "updated": "21/12/26 23:31"
+      },
+      {
+        "file": "03-Skirmish.wav",
+        "sha256": "f6253c6d0bf26856f2fca593bf3a4d3a81b5c10bbd491d9170cf1636b51ac271",
+        "level": 2,
+        "frames": 8640000,
+        "build": 201,
+        "updated": "21/12/26 23:31"
+      },
+      {
+        "file": "04-Combat.wav",
+        "sha256": "b0bb93227a2230eeca19993c7201666aa7186c7340f4054ce65f57b2120e81bf",
+        "level": 3,
+        "frames": 8640000,
+        "build": 201,
+        "updated": "21/12/26 23:31"
+      },
+      {
+        "file": "05-Battle.wav",
+        "sha256": "ab9071add889323d91464dcf7cd0c4e851cc9f3f382f2094629a7a52d239afaf",
+        "level": 4,
+        "frames": 8640000,
+        "build": 201,
+        "updated": "21/12/26 23:31"
+      },
+      {
+        "file": "06-Total-War.wav",
+        "sha256": "aa919e53ea2afeb3ba386340cecb243866c03dc61a92ed6f0abe1f924d8ce260",
+        "level": 5,
+        "frames": 8640000,
+        "build": 201,
+        "updated": "21/12/26 23:31"
+      },
+      {
+        "file": "07-Fort-Attack.wav",
+        "sha256": "dbe9cc29286ab1df1e16f4a9d23305d3ecbc4301c27178cc35f72b920ed3f957",
+        "level": 6,
+        "frames": 8640000,
+        "build": 202,
+        "updated": "21/12/26 23:54"
+      },
+      {
+        "file": "08-Fort-Defense.wav",
+        "sha256": "bd3a37ba93d7c58c34af2c22356174110920c0656bdac0aea8a430aa95a9fc63",
+        "level": 7,
+        "frames": 8640000,
+        "build": 201,
+        "updated": "21/12/26 23:39"
+      }
+    ],
+    "Jungle": [
+      {
+        "file": "01-Mobilization.wav",
+        "sha256": "5daf641d146bd990ceaf52010493974b9ac283f61f18d94790399edba167baac",
+        "level": 0,
+        "frames": 5760000,
+        "build": 203,
+        "updated": "22/12/26 00:38"
+      },
+      {
+        "file": "02-Tension.wav",
+        "sha256": "1399fb7d6d16460387f90f2dd40aa2925c554d9850d249ee1706ffcc379848bc",
+        "level": 1,
+        "frames": 5760000,
+        "build": 203,
+        "updated": "22/12/26 00:37"
+      },
+      {
+        "file": "03-Skirmish.wav",
+        "sha256": "a7c1aae0532e31a6aca5dceeafc178787321e146f60fe32c0f96a0d228b727d1",
+        "level": 2,
+        "frames": 5760000,
+        "build": 203,
+        "updated": "22/12/26 00:37"
+      },
+      {
+        "file": "04-Combat.wav",
+        "sha256": "7e227a2b6130cc5da5e43f3ac44507af1dccfb79a8264c2b95d11d978f7c7866",
+        "level": 3,
+        "frames": 5760000,
+        "build": 204,
+        "updated": "22/12/26 00:42"
+      },
+      {
+        "file": "05-Battle.wav",
+        "sha256": "5bd8b0755d0ec0130a676a85463239ecc3cea021383b67f0f34efbe18b85ce2a",
+        "level": 4,
+        "frames": 5760000,
+        "build": 204,
+        "updated": "22/12/26 00:42"
+      },
+      {
+        "file": "06-Total-War.wav",
+        "sha256": "77d0d7408a8cc9ed350d0922cfb8422bed2666a7febc8c787dfa573c633b947e",
+        "level": 5,
+        "frames": 5760000,
+        "build": 204,
+        "updated": "22/12/26 00:42"
+      },
+      {
+        "file": "07-Fort-Attack.wav",
+        "sha256": "1cedb606989e5a9e812f71a43e4bd78efb080f4ab06377d1ef73a926109822ec",
+        "level": 6,
+        "frames": 5760000,
+        "build": 204,
+        "updated": "22/12/26 00:43"
+      },
+      {
+        "file": "08-Fort-Defense.wav",
+        "sha256": "1f66f1a44935b506eb1d3fb7103d795eaa4901d9e388bc2122a00c5f24551217",
+        "level": 7,
+        "frames": 5760000,
+        "build": 204,
+        "updated": "22/12/26 00:43"
+      }
+    ],
+    "Volcanic": [
+      {
+        "file": "01-Mobilization.wav",
+        "sha256": "b157a3a5dd15d3169e7912ec9638decc6fa1261220511f89552425b1b0dd6849",
+        "level": 0,
+        "frames": 5760000,
+        "build": 205,
+        "updated": "22/12/26 01:05"
+      },
+      {
+        "file": "02-Tension.wav",
+        "sha256": "888c311a654b8f9073dfb8b17da451707a75a480dc178b52a5929b579d1f71ea",
+        "level": 1,
+        "frames": 5760000,
+        "build": 205,
+        "updated": "22/12/26 01:05"
+      },
+      {
+        "file": "03-Skirmish.wav",
+        "sha256": "054f1763ff00bbb6d876813a297e2054230a8d3a36ae5f13f7be123a70cca814",
+        "level": 2,
+        "frames": 5760000,
+        "build": 205,
+        "updated": "22/12/26 01:06"
+      },
+      {
+        "file": "04-Combat.wav",
+        "sha256": "a8e83306a9d5eb72a711a49093d56c197d2aaa5b886a4bef3320988161d1fdb5",
+        "level": 3,
+        "frames": 5760000,
+        "build": 205,
+        "updated": "22/12/26 01:06"
+      },
+      {
+        "file": "05-Battle.wav",
+        "sha256": "b21fb757a58c9054614396d91124fe53660edb608410f3aa10370e955e659b0d",
+        "level": 4,
+        "frames": 5760000,
+        "build": 205,
+        "updated": "22/12/26 01:06"
+      },
+      {
+        "file": "06-Total-War.wav",
+        "sha256": "9a72781a0a58a698e59c9763f4e9da893a8c9a76402a89708ba62b51ebdaed7c",
+        "level": 5,
+        "frames": 5760000,
+        "build": 205,
+        "updated": "22/12/26 01:06"
+      },
+      {
+        "file": "07-Fort-Attack.wav",
+        "sha256": "0840ebb27e15d4b5df8c552775817aa61cf766307290468f58e70bef151b55ff",
+        "level": 6,
+        "frames": 5760000,
+        "build": 205,
+        "updated": "22/12/26 01:06"
+      },
+      {
+        "file": "08-Fort-Defense.wav",
+        "sha256": "0e98545f5c9602a05ebef0dd9bfba0d131cce0495bcd897f064927445c414f54",
+        "level": 7,
+        "frames": 5760000,
+        "build": 205,
+        "updated": "22/12/26 01:06"
+      }
+    ]
+  },
+  "openings": {
+    "Arctic": {
+      "file": "00-Intro.wav",
+      "frames": 1440000,
+      "sha256": "42b732ce5e6b0aa009c6c93c58f2382bfe7b1e882035b2eb5873b44dbcee4366",
+      "build": 206,
+      "updated": "22/12/26 01:14"
+    },
+    "City": {
+      "file": "00-Intro.wav",
+      "frames": 1440000,
+      "sha256": "112eceaf95dddd64b83ff5305b93d24c4f392df53204dfa33b48ec8bfafa2abd",
+      "build": 203,
+      "updated": "22/12/26 01:03"
+    },
+    "Desert": {
+      "file": "00-Intro.wav",
+      "frames": 1440000,
+      "sha256": "f197f4eedf0d659ec6e35f2b383fcbd436cce3054fe3eb82a99fa6e391d484b1",
+      "build": 201,
+      "updated": "21/12/26 23:33"
+    },
+    "Jungle": {
+      "file": "00-Intro.wav",
+      "frames": 1440000,
+      "sha256": "1bd3b63e49221bd7bf5526afd9809b454ee341e1c3e4cb6188f3e3704d83c00f",
+      "build": 203,
+      "updated": "22/12/26 00:38"
+    },
+    "Volcanic": {
+      "file": "00-Intro.wav",
+      "frames": 1440000,
+      "sha256": "76ce33c47d936b2b4faba7d670c047b06d9afcad92a0c6dea43e0ffbbab80920",
+      "build": 206,
+      "updated": "22/12/26 01:05"
+    }
+  }
+}
